@@ -18,13 +18,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c0e12;--panel:#14181f;--panel2:#1a1f28;--line:#262d3a;--text:#f4f6fa;--muted:#9aa7ba;--blue:#2f7bff;--orange:#ff6a00;--gold:#e8b64c}
+:root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#aeb9d4;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Open Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
 h1,h2,h3,.logo{font-family:"Poppins",system-ui,sans-serif;line-height:1.18}
 a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;background:rgba(12,14,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:20}
+header{position:sticky;top:0;background:rgba(5,8,22,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:20}
 .nav{max-width:1140px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px}
 .logo{font-size:27px;font-weight:800;letter-spacing:3px}
 .logo span{color:var(--orange)}
@@ -32,12 +32,12 @@ header{position:sticky;top:0;background:rgba(12,14,18,.92);backdrop-filter:blur(
 .nav nav a{transition:color .2s}
 .nav nav a:hover{color:#fff}
 @media(max-width:640px){.nav nav{display:none}}
-.hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 80% -10%,rgba(47,123,255,.35),transparent 60%),radial-gradient(700px 420px at 10% 110%,rgba(255,106,0,.28),transparent 60%),linear-gradient(160deg,#0c0e12,#12161f 60%,#0d1420)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 85% -10%,rgba(139,92,246,.42),transparent 62%),radial-gradient(760px 460px at 5% 110%,rgba(45,212,191,.28),transparent 60%),radial-gradient(560px 360px at 55% 0%,rgba(255,90,60,.22),transparent 60%),linear-gradient(160deg,#050816,#0a1030 58%,#071426)}
 .hero-in{max-width:1140px;margin:auto;padding:84px 20px 76px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr;padding:56px 20px}}
 .kicker{color:#ffb37a;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;font-size:13px}
 .hero h1{font-size:clamp(36px,6vw,60px);margin:14px 0 18px}
-.hero h1 span{background:linear-gradient(90deg,var(--orange),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{background:linear-gradient(90deg,var(--orange),#ff3d8a,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:#c3cede;font-size:17.5px;max-width:560px}
 .search{max-width:540px;margin-top:30px;display:flex;background:#fff;border-radius:14px;overflow:hidden}
 .search input{flex:1;border:0;padding:15px 18px;font-size:16px;font-family:inherit;min-width:0;color:#141a24}
@@ -64,9 +64,9 @@ header{position:sticky;top:0;background:rgba(12,14,18,.92);backdrop-filter:blur(
 .cats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:26px 0 6px}
 .chip{padding:10px 20px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;font:600 14.5px "Open Sans";color:var(--muted);transition:all .2s}
 .chip:hover{color:#fff;border-color:var(--blue)}
-.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.on{background:linear-gradient(90deg,var(--orange),var(--violet));border-color:transparent;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px;padding:28px 0 56px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:11px;opacity:0;transform:translateY(22px);transition:opacity .55s,transform .55s,border-color .25s,box-shadow .25s}
+.card{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.035));backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:11px;opacity:0;transform:translateY(22px);transition:opacity .55s,transform .55s,border-color .25s,box-shadow .25s}
 .card.show{opacity:1;transform:none}
 .card:hover{border-color:#3a4a63;box-shadow:0 20px 44px rgba(0,0,0,.5)}
 .tile{font-size:56px;text-align:center;padding:30px 0;border-radius:16px;background:radial-gradient(240px 140px at 50% 0%,rgba(47,123,255,.28),transparent 70%),var(--panel2);cursor:zoom-in;transition:transform .35s;user-select:none}
@@ -77,7 +77,7 @@ header{position:sticky;top:0;background:rgba(12,14,18,.92);backdrop-filter:blur(
 .card p{color:var(--muted);font-size:14.5px;flex:1}
 .price{font-family:"Poppins";font-size:23px;font-weight:700}
 .price small{color:var(--muted);font:400 12.5px "Open Sans"}
-.btn{display:block;text-align:center;background:linear-gradient(90deg,var(--orange),#ff8a00);color:#fff;font-weight:700;padding:15px;border-radius:13px;font-size:16px;transition:transform .18s,box-shadow .18s}
+.btn{display:block;text-align:center;background:linear-gradient(90deg,var(--orange),#ff3d8a,var(--violet));color:#fff;font-weight:700;padding:15px;border-radius:13px;font-size:16px;transition:transform .18s,box-shadow .18s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,106,0,.35)}
 .btn:active{transform:scale(.98)}
 .note{font-size:12.5px;color:var(--muted);text-align:center}
@@ -139,14 +139,14 @@ if(window.ZENIQO_FB_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 <body>
 <header><div class="nav">
 <div class="logo">ZENI<span>QO</span></div>
-<nav><button id="themeBtn" aria-label="Toggle dark and light mode" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer">☀️ Light</button><a href="#products">Products</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#about">About</a></nav>
+<nav><button id="themeBtn" aria-label="Toggle dark and light mode" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer">☀️ Light</button><a href="#products">Categories</a><a href="#how">Best Deals</a><a href="#faq">FAQ</a><a href="#about">About</a></nav>
 </div></header>
 
 <section class="hero"><div class="hero-in">
 <div>
 <div class="kicker">Curated Gadgets &amp; Everyday Tech</div>
-<h1>Gadgets that solve<br><span>real problems.</span></h1>
-<p>Premium picks, honest From-prices, secure partner checkout. Every product earns its place by making your day easier.</p>
+<h1>Shop smarter.<br><span>Live better.</span></h1>
+<p>Curated gadgets that solve real everyday problems — honest From-prices, secure partner checkout, no fake reviews or discounts.</p>
 <div class="search"><input id="q" type="search" placeholder="Search gadgets…" aria-label="Search gadgets"><span>Search</span></div>
 </div>
 <div class="stage" aria-hidden="true">
@@ -165,7 +165,7 @@ if(window.ZENIQO_FB_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 </div>
 
 <main class="wrap" id="products">
-<h2>Today's picks</h2>
+<h2>Trending Deals</h2>
 <p class="sub">Tap a product image to zoom. View Deal opens the partner store, where you buy safely.</p>
 <div class="cats" id="cats"></div>
 <div class="tools">
@@ -177,17 +177,19 @@ if(window.ZENIQO_FB_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 </main>
 
 <section class="wrap" id="offer">
-<h2>Featured Offer</h2>
-<p class="sub">This week's campaign pick — one problem, one gadget, honest From-price.</p>
+<h2>Best Picks</h2>
+<p class="sub">Our current best pick — one problem, one gadget, honest From-price.</p>
 <div class="grid" id="offerGrid"></div>
 </section>
 <section class="wrap" id="trending">
-<h2>Trending Gear</h2>
+<h2>More Trending Gear</h2>
 <p class="sub">Our most-watched picks right now, updated by hand from partner-store demand. Prices are From-prices; final price on store.</p>
 <div class="grid" id="trendGrid"></div>
 </section>
+<section class="wrap" id="compare"><h2>Compare Before You Buy</h2><p class="sub">A quick, honest look at three popular picks. Final specs and price are on the partner store page.</p><div class="steps"><div class="step"><h3>3-in-1 Wireless Charger</h3><p>Best for: tidy nightstand<br>From $15 · Tech</p></div><div class="step"><h3>Electric Spin Scrubber</h3><p>Best for: easier bathroom cleaning<br>From $18 · Home</p></div><div class="step"><h3>Magnetic Power Bank</h3><p>Best for: battery on the go<br>From $22 · Tech</p></div></div></section>
+<section class="wrap" id="newsletter"><h2>Stay in the Loop</h2><p class="sub">Follow ZENIQO on social media for daily gadget picks. No spam, no fake discounts.</p><div class="share"><a href="https://www.facebook.com/profile.php?id=61597672521544" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/zeniqo.gadgets" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@dddd65977" target="_blank" rel="noopener">TikTok</a></div></section>
 <section class="wrap" id="how">
-<h2>How it works</h2>
+<h2>Why Trust ZENIQO</h2>
 <div class="steps">
 <div class="step"><div class="n">1</div><h3>Pick your gadget</h3><p>Find the pick that solves your everyday problem.</p></div>
 <div class="step"><div class="n">2</div><h3>Buy on partner store</h3><p>View Deal takes you to AliExpress for secure checkout.</p></div>
@@ -249,7 +251,7 @@ if(window.ZENIQO_FB_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 <div class="logo">ZENI<span>QO</span></div>
 <p>Curated Gadgets &amp; Everyday Tech · zeniqo.dpdns.org</p>
 <p style="max-width:720px;margin:12px auto"><b>Affiliate disclosure:</b> Links on this site are affiliate links. If you buy through them, ZENIQO may earn a small commission at no extra cost to you. Purchases, payment, shipping and returns are handled by the partner store under its terms.</p>
-<p><a href="#faq">FAQ</a> · <a href="#about">About</a> · <a href="#products">Products</a></p>
+<p><a href="#faq">FAQ</a> · <a href="#about">About</a> · <a href="#products">Categories</a></p>
 <p>Prices are indicative “From” prices; final price is on the partner store page.</p>
 </footer>
 
