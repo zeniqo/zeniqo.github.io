@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
-<!-- zeniqo-design-2026-12-26-0123 -->
+<!-- zeniqo-design-2026-12-26-0223 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -139,6 +139,26 @@ body.light{background:radial-gradient(900px 600px at 100% 0%,rgba(139,92,246,.10
 .nav nav a{padding:10px 2px}
 @media(max-width:640px){.tile{font-size:50px;padding:26px 0}.card{padding:21px}.hero h1{letter-spacing:-.5px}}
 @media(prefers-reduced-motion:reduce){.card,.tile,.float{transition:none}.card.show:hover,.float:hover{transform:none}}
+
+/* Premium glass/3D + mobile polish 2026-12-26 02:23 */
+header{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.hero h1{letter-spacing:-.6px}
+.float{animation:bob 5.2s ease-in-out infinite}
+.stage .float .ic{filter:drop-shadow(0 16px 22px rgba(0,0,0,.45))}
+.tile{z-index:0;min-height:138px;display:flex;align-items:center;justify-content:center}
+.tile::before{content:"";position:absolute;z-index:-1;width:122px;height:122px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.42),rgba(255,255,255,.10) 46%,rgba(255,255,255,.03) 72%);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 2px 10px rgba(255,255,255,.35),inset 0 -18px 30px rgba(0,0,0,.28),0 22px 36px rgba(0,0,0,.34)}
+.card .cat{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .cat::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange),#ff3d8a);box-shadow:0 0 12px rgba(255,122,89,.8);flex:none}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(255,90,60,.16),rgba(139,92,246,.14),rgba(45,212,191,.12));border:1px solid var(--line);border-radius:12px;padding:9px 13px}
+.chip.on{box-shadow:0 10px 24px rgba(255,61,138,.32)}
+.btn.ghost{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);color:var(--text);flex:1 1 140px;padding:13px 18px}
+.btn.ghost:hover{border-color:rgba(45,212,191,.6);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.trust .ic,.step .n{filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.search{box-shadow:0 18px 40px rgba(0,0,0,.38)}
+.search:focus-within{outline:3px solid rgba(45,212,191,.75);outline-offset:2px}
+#chatBtn,#topBtn{bottom:calc(18px + env(safe-area-inset-bottom))}
+@media(max-width:640px){.tile{min-height:124px}.tile::before{width:108px;height:108px}.hero .btn{flex:1 1 150px;text-align:center}#chatBtn{padding:12px 16px;font-size:14px}.trust{grid-template-columns:1fr 1fr;padding:24px 14px 2px;gap:12px}.trust div{padding:16px 12px}}
+@media(prefers-reduced-motion:reduce){.card{opacity:1;transform:none}.float{animation:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
@@ -152,7 +172,7 @@ if(window.ZENIQO_GA_ID){var g=document.createElement("script");g.async=true;g.sr
 if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",window.ZENIQO_FB_PIXEL_ID);fbq("track","PageView");});}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is buying through ZENIQO safe?", "acceptedAnswer": {"@type": "Answer", "text": "You never pay ZENIQO. Payment, delivery and returns are handled by the partner store with secure checkout and buyer protection."}}, {"@type": "Question", "name": "Why do prices say From?", "acceptedAnswer": {"@type": "Answer", "text": "Partner prices change with sales and variants. The final price is shown on the store page before you pay."}}, {"@type": "Question", "name": "How long is shipping?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your country and shipping option. The store page shows the estimate before you order."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "ZENIQO gadget picks", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bluetooth Controller Ring"}, {"@type": "ListItem", "position": 2, "name": "3-in-1 Wireless Charger"}, {"@type": "ListItem", "position": 3, "name": "Electric Spin Scrubber"}, {"@type": "ListItem", "position": 4, "name": "Sunset Projection Lamp"}, {"@type": "ListItem", "position": 5, "name": "Magnetic Phone Holder"}, {"@type": "ListItem", "position": 6, "name": "LED Strip Lights"}, {"@type": "ListItem", "position": 7, "name": "Portable Blender"}, {"@type": "ListItem", "position": 8, "name": "Smart Watch Band"}, {"@type": "ListItem", "position": 9, "name": "Earbuds Protective Case"}, {"@type": "ListItem", "position": 10, "name": "Cable Organizer"}, {"@type": "ListItem", "position": 11, "name": "Adjustable Phone Stand"}, {"@type": "ListItem", "position": 12, "name": "Mini USB Humidifier"}, {"@type": "ListItem", "position": 13, "name": "Astronaut Galaxy Projector"}, {"@type": "ListItem", "position": 14, "name": "Mini Bluetooth Label Printer"}, {"@type": "ListItem", "position": 15, "name": "Magnetic Power Bank 10000mAh"}, {"@type": "ListItem", "position": 16, "name": "2-in-1 Hair Dryer Brush"}, {"@type": "ListItem", "position": 17, "name": "Ultrasonic Cleaner"}, {"@type": "ListItem", "position": 18, "name": "Electric Vegetable Chopper"}, {"@type": "ListItem", "position": 19, "name": "Wireless Car Tire Inflator"}, {"@type": "ListItem", "position": 20, "name": "Turbo Jet Air Duster"}, {"@type": "ListItem", "position": 21, "name": "Portable Handheld Fan"}, {"@type": "ListItem", "position": 22, "name": "Sonic Electric Toothbrush"}, {"@type": "ListItem", "position": 23, "name": "GDLYL HD65 Wireless Earbuds"}, {"@type": "ListItem", "position": 24, "name": "Ultra-Thin AMOLED Smartwatch"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "ZENIQO gadget picks", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bluetooth Controller Ring"}, {"@type": "ListItem", "position": 2, "name": "3-in-1 Wireless Charger"}, {"@type": "ListItem", "position": 3, "name": "Electric Spin Scrubber"}, {"@type": "ListItem", "position": 4, "name": "Sunset Projection Lamp"}, {"@type": "ListItem", "position": 5, "name": "Magnetic Phone Holder"}, {"@type": "ListItem", "position": 6, "name": "LED Strip Lights"}, {"@type": "ListItem", "position": 7, "name": "Portable Blender"}, {"@type": "ListItem", "position": 8, "name": "Smart Watch Band"}, {"@type": "ListItem", "position": 9, "name": "Earbuds Protective Case"}, {"@type": "ListItem", "position": 10, "name": "Cable Organizer"}, {"@type": "ListItem", "position": 11, "name": "Adjustable Phone Stand"}, {"@type": "ListItem", "position": 12, "name": "Mini USB Humidifier"}, {"@type": "ListItem", "position": 13, "name": "Astronaut Galaxy Projector"}, {"@type": "ListItem", "position": 14, "name": "Mini Bluetooth Label Printer"}, {"@type": "ListItem", "position": 15, "name": "Magnetic Power Bank 10000mAh"}, {"@type": "ListItem", "position": 16, "name": "2-in-1 Hair Dryer Brush"}, {"@type": "ListItem", "position": 17, "name": "Ultrasonic Cleaner"}, {"@type": "ListItem", "position": 18, "name": "Electric Vegetable Chopper"}, {"@type": "ListItem", "position": 19, "name": "Wireless Car Tire Inflator"}, {"@type": "ListItem", "position": 20, "name": "Turbo Jet Air Duster"}, {"@type": "ListItem", "position": 21, "name": "Portable Handheld Fan"}, {"@type": "ListItem", "position": 22, "name": "Sonic Electric Toothbrush"}, {"@type": "ListItem", "position": 23, "name": "GDLYL HD65 Wireless Earbuds"}, {"@type": "ListItem", "position": 24, "name": "Ultra-Thin AMOLED Smartwatch"}, {"@type": "ListItem", "position": 25, "name": "2500W Handheld Steam Cleaner"}, {"@type": "ListItem", "position": 26, "name": "Xiaomi Mijia Oral Irrigator 2 Water Flosser"}]}</script>
 </head>
 <body>
 <header><div class="nav">
@@ -193,7 +213,7 @@ if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeou
 <label>Currency <select id="cur" aria-label="Currency"><option value="USD">USD $</option><option value="BDT">BDT ৳</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="INR">INR ₹</option></select></label>
 </div>
 <p class="sub" id="rec" style="margin-top:14px"></p>
-<div class="grid" id="grid"></div>
+<div class="grid" id="grid"></div><noscript><p class="sub">Please enable JavaScript to browse the gadget picks. Affiliate links: ZENIQO may earn a commission at no extra cost to you.</p></noscript>
 </main>
 
 <section class="wrap" id="offer">
@@ -306,7 +326,7 @@ let cat="All";
 const cats=["All",...new Set(PRODUCTS.map(p=>p.c))];
 const catsEl=document.getElementById("cats"),grid=document.getElementById("grid"),q=document.getElementById("q");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}}),{threshold:.08});
-function renderCats(){catsEl.innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join("");
+function renderCats(){catsEl.innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join("");
 catsEl.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderCats();render()});}
 function render(){const s=q.value.trim().toLowerCase();
 const list=PRODUCTS.filter(p=>(cat==="All"||p.c===cat)&&(!s||(p.n+" "+p.d+" "+p.c).toLowerCase().includes(s)));
@@ -353,7 +373,7 @@ if(window.ZENIQO_FB_PIXEL_ID&&window.fbq)fbq("track","ViewContent",{content_name
 if(window.ZENIQO_GA_ID&&window.gtag)gtag("event","view_deal",{product:name});}
 document.addEventListener("click",e=>{const a=e.target.closest("a.btn");if(a){const card=a.closest(".card");const h=card?card.querySelector("h3"):null;trackClick(h?h.textContent:"unknown")}});
 const OFFER=PRODUCTS.find(p=>p.n==="3-in-1 Wireless Charger");
-document.getElementById("offerGrid").innerHTML=`<article class="card show" style="grid-column:1/-1;max-width:520px;margin:auto;width:100%"><div class="tile" data-cat="${p.c}" role="img" aria-label="${OFFER.n}">${OFFER.i}</div><div class="cat">${OFFER.c} <span class="badge">Campaign</span></div><h3>${OFFER.n}</h3><div class="prob">${OFFER.prob}</div><p>${OFFER.d}</p><div class="price">From $${OFFER.p} <small>final price on store</small></div><a class="btn" href="${OFFER.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`;
+document.getElementById("offerGrid").innerHTML=`<article class="card show" style="grid-column:1/-1;max-width:520px;margin:auto;width:100%"><div class="tile" data-cat="${OFFER.c}" role="img" aria-label="${OFFER.n}">${OFFER.i}</div><div class="cat">${OFFER.c} <span class="badge">Campaign</span></div><h3>${OFFER.n}</h3><div class="prob">${OFFER.prob}</div><p>${OFFER.d}</p><div class="price">From $${OFFER.p} <small>final price on store</small></div><a class="btn" href="${OFFER.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`;
 if(new URLSearchParams(location.search).has("stats")){const d=JSON.parse(localStorage.getItem("zeniqo-clicks")||"{}");const rows=Object.entries(d).sort((a,b)=>b[1]-a[1]).map(([n,c])=>n+": "+c+" clicks").join("\n")||"No clicks recorded in this browser yet.";alert("ZENIQO click analytics (this browser)\n\n"+rows);}
 const _q=new URLSearchParams(location.search).get("q");if(_q)q.value=_q;
 q.addEventListener("input",render);renderCats();render();showRec();
