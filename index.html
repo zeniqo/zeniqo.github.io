@@ -4,76 +4,131 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZENIQO — Curated Gadgets & Everyday Tech</title>
-<meta name="description" content="ZENIQO — curated gadgets and everyday tech. Hand-picked deals, honest prices, worldwide delivery through our partner stores.">
+<meta name="description" content="ZENIQO — modern gadget picks that solve everyday problems. Honest prices, trusted partner stores, buyer protection.">
 <meta property="og:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta property="og:description" content="Hand-picked gadget deals with honest prices. Shop smart, live better.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zeniqo.dpdns.org/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0f1e;--card:#111a30;--line:#22304f;--text:#f2f5fb;--muted:#9fb0cc;--gold:#e8b64c;--accent:#3b82f6}
+:root{--bg:#ffffff;--soft:#f4f7fc;--ink:#1c2430;--charcoal:#141a24;--muted:#5b6b80;--line:#e3eaf4;--blue:#0066ff;--orange:#ff6a00}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+html{scroll-behavior:smooth}
+body{font-family:"Open Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3,.logo{font-family:"Poppins",system-ui,sans-serif;line-height:1.2}
 a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;background:rgba(10,15,30,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-.nav{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:14px 18px}
-.logo{font-size:26px;font-weight:800;letter-spacing:3px}
-.logo span{color:var(--gold)}
-.tag{color:var(--muted);font-size:13px}
-.hero{max-width:1100px;margin:auto;padding:56px 18px 30px;text-align:center}
-.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.15}
-.hero h1 span{color:var(--gold)}
-.hero p{color:var(--muted);max-width:620px;margin:16px auto 0;font-size:17px}
-.search{max-width:520px;margin:26px auto 0;display:flex;gap:8px}
-.search input{flex:1;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px}
-.cats{max-width:1100px;margin:auto;padding:10px 18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.chip{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:14px;color:var(--muted)}
-.chip.on{background:var(--gold);color:#141414;border-color:var(--gold);font-weight:700}
-.grid{max-width:1100px;margin:auto;padding:24px 18px 50px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.icon{font-size:44px;text-align:center;padding:14px 0;background:#0d1526;border-radius:12px}
-.card h3{font-size:17px}
-.card p{color:var(--muted);font-size:14px;flex:1}
-.price{font-size:20px;font-weight:800;color:var(--gold)}
-.price small{color:var(--muted);font-weight:400;font-size:12px}
-.btn{display:block;text-align:center;background:var(--gold);color:#141414;font-weight:800;padding:13px;border-radius:12px;font-size:15px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px}
+.logo{font-size:26px;font-weight:800;letter-spacing:3px;color:var(--charcoal)}
+.logo span{color:var(--orange)}
+.nav nav{display:flex;gap:20px;font-weight:600;font-size:15px}
+.nav nav a:hover{color:var(--blue)}
+@media(max-width:640px){.nav nav{display:none}}
+.hero{background:linear-gradient(135deg,var(--charcoal) 0%,#1d2a44 70%,#0b3d91 100%);color:#fff}
+.hero-in{max-width:1120px;margin:auto;padding:64px 18px 56px;text-align:center}
+.hero .kicker{color:#ffb37a;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+.hero h1{font-size:clamp(32px,6vw,54px);margin:12px 0}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#c7d4e8;max-width:640px;margin:auto;font-size:17px}
+.search{max-width:540px;margin:28px auto 0;display:flex;background:#fff;border-radius:14px;overflow:hidden}
+.search input{flex:1;border:0;padding:15px 18px;font-size:16px;font-family:inherit;min-width:0}
+.search span{background:var(--orange);color:#fff;font-weight:700;padding:15px 20px}
+.trust{max-width:1120px;margin:auto;padding:22px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.trust div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.trust b{display:block;font-family:"Poppins";margin:6px 0 2px}
+.trust small{color:var(--muted)}
+.trust .ic{font-size:28px}
+.wrap{max-width:1120px;margin:auto;padding:10px 18px 20px}
+.wrap h2{font-size:clamp(24px,4vw,34px);text-align:center;margin:26px 0 6px}
+.wrap .sub{text-align:center;color:var(--muted);margin-bottom:8px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px 0 4px}
+.chip{padding:9px 18px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font:600 14px "Open Sans";color:var(--muted)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding:20px 0 44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 14px 34px rgba(0,60,160,.12);transform:translateY(-3px)}
+.icon{font-size:46px;text-align:center;padding:18px 0;background:var(--soft);border-radius:14px}
+.card .cat{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)}
+.card h3{font-size:18px}
+.card p{color:var(--muted);font-size:14.5px;flex:1}
+.price{font-family:"Poppins";font-size:21px;font-weight:700;color:var(--charcoal)}
+.price small{color:var(--muted);font:400 12px "Open Sans"}
+.btn{display:block;text-align:center;background:var(--orange);color:#fff;font-weight:700;padding:14px;border-radius:12px;font-size:15.5px}
+.btn:hover{background:#e65c00}
 .btn:active{transform:scale(.98)}
-section{max-width:820px;margin:auto;padding:34px 18px}
-section h2{font-size:26px;margin-bottom:12px}
-section p{color:var(--muted);margin-bottom:10px}
-footer{border-top:1px solid var(--line);padding:28px 18px;text-align:center;color:var(--muted);font-size:13px}
-footer .logo{font-size:20px;margin-bottom:8px}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.secure{font-size:12.5px;color:var(--muted);text-align:center}
+.dark{background:var(--charcoal);color:#fff}
+.dark .wrap{padding:44px 18px}
+.dark p{color:#b9c6da;max-width:760px;margin:0 auto 12px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:26px}
+.step{background:#1d2636;border:1px solid #2b3a52;border-radius:16px;padding:22px;text-align:center}
+.step .n{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;background:var(--blue);color:#fff;font:700 19px "Poppins";display:flex;align-items:center;justify-content:center}
+.step p{text-align:center;font-size:14.5px}
+.faq{max-width:760px;margin:auto;padding:8px 18px 46px}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;background:#fff}
+.faq summary{font:600 16px "Poppins";cursor:pointer}
+.faq p{color:var(--muted);margin-top:8px;font-size:15px}
+footer{background:var(--charcoal);color:#93a5bf;padding:34px 18px;text-align:center;font-size:13.5px}
+footer .logo{color:#fff;font-size:22px;margin-bottom:8px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 0}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">ZENI<span>QO</span></div><div class="tag">Curated Gadgets &amp; Everyday Tech</div></div></header>
+<header><div class="nav">
+<div class="logo">ZENI<span>QO</span></div>
+<nav><a href="#products">Products</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#about">About</a></nav>
+</div></header>
 
-<div class="hero">
-<h1>Smart gadgets,<br><span>honest prices.</span></h1>
-<p>We hand-pick useful everyday tech and link you straight to trusted partner stores. No fake discounts, no fake reviews — just good gear at fair prices.</p>
-<div class="search"><input id="q" type="search" placeholder="Search gadgets…" aria-label="Search gadgets"></div>
+<section class="hero"><div class="hero-in">
+<div class="kicker">Curated Gadgets &amp; Everyday Tech</div>
+<h1>Gadgets that solve<br><span>real problems.</span></h1>
+<p>Every ZENIQO pick is chosen for one job: making your day easier. Honest prices, trusted partner stores, no fake discounts.</p>
+<div class="search"><input id="q" type="search" placeholder="Search gadgets…" aria-label="Search gadgets"><span>Search</span></div>
+</div></section>
+
+<div class="trust">
+<div><div class="ic">🛡️</div><b>Buyer Protection</b><small>Orders are covered by the partner store's buyer protection.</small></div>
+<div><div class="ic">🔒</div><b>Secure Checkout</b><small>Payment happens on the partner store's secure checkout.</small></div>
+<div><div class="ic">🌍</div><b>Worldwide Delivery</b><small>Partner stores ship to most countries.</small></div>
+<div><div class="ic">💬</div><b>Honest Picks</b><small>No fake reviews, no fake ratings, no fake discounts.</small></div>
 </div>
 
+<main class="wrap" id="products">
+<h2>Today's picks</h2>
+<p class="sub">Tap a category or search — then View Deal to buy safely on the partner store.</p>
 <div class="cats" id="cats"></div>
-<main class="grid" id="grid"></main>
+<div class="grid" id="grid"></div>
+</main>
 
-<section>
-<h2>How it works</h2>
-<p>1. Browse the picks above and tap <b>View Deal</b>.</p>
-<p>2. You buy safely on the partner store (AliExpress) with buyer protection and worldwide delivery.</p>
-<p>3. The price you pay is the store's price — never more because of us.</p>
-</section>
+<section class="dark" id="how"><div class="wrap">
+<h2 style="text-align:center">How it works</h2>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Pick your gadget</h3><p>Browse the curated picks and find the one that solves your problem.</p></div>
+<div class="step"><div class="n">2</div><h3>Buy on partner store</h3><p>View Deal takes you to AliExpress, where checkout and payment are secure.</p></div>
+<div class="step"><div class="n">3</div><h3>Delivered to you</h3><p>The partner store ships worldwide with tracking and buyer protection.</p></div>
+</div>
+</div></section>
 
-<section>
+<div class="wrap" id="faq"><h2>Questions</h2></div>
+<div class="faq">
+<details><summary>Is buying through ZENIQO safe?</summary><p>Yes. You never pay ZENIQO. Payment and delivery are handled by the partner store (AliExpress) with its secure checkout and buyer protection.</p></details>
+<details><summary>Why do prices say “From”?</summary><p>Partner store prices change with sales and variants. The final price is always shown on the store page before you pay — never more because of us.</p></details>
+<details><summary>How long is delivery?</summary><p>It depends on your country and the shipping option you choose at checkout. The store page shows the estimate before you order.</p></details>
+<details><summary>Can I return a product?</summary><p>Returns follow the partner store's policy, shown on each product page. Buyer protection covers items that arrive damaged or not as described.</p></details>
+</div>
+
+<section class="wrap" id="about">
 <h2>About ZENIQO</h2>
-<p>ZENIQO is a small curated gadget shop. Every product here is chosen because it solves a real everyday problem at a fair price. We check deals regularly and remove picks that stop being good value.</p>
-<p><b>Affiliate disclosure:</b> Links on this page are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. This keeps ZENIQO free to run.</p>
+<p class="sub" style="max-width:760px;margin:auto">ZENIQO is a small curated gadget shop. We test ideas against one question — does it solve a real everyday problem at a fair price? Picks that stop being good value are removed.</p>
+<p class="sub" style="max-width:760px;margin:14px auto 34px"><b>Affiliate disclosure:</b> Links on this page are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. This keeps ZENIQO free to run.</p>
 </section>
 
 <footer>
 <div class="logo">ZENI<span>QO</span></div>
 <p>Curated Gadgets &amp; Everyday Tech · zeniqo.dpdns.org</p>
-<p>Prices shown are indicative “from” prices; final price is on the partner store page.</p>
+<p>Prices are indicative “from” prices; final price is on the partner store page.</p>
 </footer>
 
 <script>
@@ -98,7 +153,7 @@ function renderCats(){catsEl.innerHTML=cats.map(c=>`<button class="chip ${c===ca
 catsEl.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderCats();render()});}
 function render(){const s=q.value.trim().toLowerCase();
 const list=PRODUCTS.filter(p=>(cat==="All"||p.c===cat)&&(!s||(p.n+" "+p.d+" "+p.c).toLowerCase().includes(s)));
-grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="icon">${p.i}</div><h3>${p.n}</h3><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a></article>`).join("")
+grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="icon">${p.i}</div><div class="cat">${p.c}</div><h3>${p.n}</h3><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="secure">🔒 Secure checkout on partner store</div></article>`).join("")
 :`<div class="empty">No gadgets match your search yet.</div>`;}
 q.addEventListener("input",render);renderCats();render();
 </script>
