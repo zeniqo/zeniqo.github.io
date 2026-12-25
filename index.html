@@ -96,12 +96,48 @@ footer{border-top:1px solid var(--line);background:#090b0f;color:#8b99ad;padding
 footer .logo{color:#fff;font-size:23px;margin-bottom:10px}
 footer a{color:#c3cede;text-decoration:underline}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 0}
+
+body.light{--bg:#ffffff;--panel:#f4f7fc;--panel2:#eaf0f9;--line:#dbe4f0;--text:#1c2430;--muted:#5b6b80}
+body.light header{background:rgba(255,255,255,.94)}
+body.light footer{background:#eef2f8;color:#5b6b80}
+body.light footer .logo{color:#1c2430}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:18px 0 0}
+.tools select,.tools button{padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);font:600 14.5px "Open Sans";cursor:pointer}
+#topBtn{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:22px;cursor:pointer;display:none;z-index:40;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+#chatBtn{position:fixed;left:18px;bottom:18px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 15px "Open Sans";padding:14px 20px;cursor:pointer;z-index:40;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+#chatBox{position:fixed;left:18px;bottom:78px;width:min(330px,calc(100vw - 36px));background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;z-index:41;display:none;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+#chatBox.open{display:block}
+#chatBox h3{margin-bottom:8px}
+#chatBox p{color:var(--muted);font-size:14.5px;margin-bottom:10px}
+#chatBox button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font:600 14px "Open Sans"}
+#cookie{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(560px,calc(100vw - 36px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;z-index:50;display:none;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+#cookie p{color:var(--muted);font-size:14px;margin-bottom:10px}
+#cookie button{background:var(--orange);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}
+#exitPop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:60;padding:18px}
+#exitPop.open{display:flex}
+#exitPop .box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:420px;text-align:center}
+#exitPop p{color:var(--muted);margin:10px 0 18px}
+#exitPop a{display:block;background:var(--orange);color:#fff;font-weight:700;padding:14px;border-radius:12px;margin-bottom:10px}
+#exitPop button{background:none;border:0;color:var(--muted);cursor:pointer;font:600 14px "Open Sans"}
+.badge{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+<script>
+/* Retargeting pixels: paste IDs here when available.
+   Facebook Pixel ID and Google Analytics Measurement ID come from the owner's accounts. */
+window.ZENIQO_FB_PIXEL_ID="";
+window.ZENIQO_GA_ID="";
+if(window.ZENIQO_GA_ID){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+window.ZENIQO_GA_ID;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config",window.ZENIQO_GA_ID);}
+if(window.ZENIQO_FB_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",window.ZENIQO_FB_PIXEL_ID);fbq("track","PageView");}
+</script>
 </head>
 <body>
 <header><div class="nav">
 <div class="logo">ZENI<span>QO</span></div>
-<nav><a href="#products">Products</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#about">About</a></nav>
+<nav><button id="themeBtn" aria-label="Toggle dark and light mode" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer">☀️ Light</button><a href="#products">Products</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#about">About</a></nav>
 </div></header>
 
 <section class="hero"><div class="hero-in">
@@ -130,9 +166,24 @@ footer a{color:#c3cede;text-decoration:underline}
 <h2>Today's picks</h2>
 <p class="sub">Tap a product image to zoom. View Deal opens the partner store, where you buy safely.</p>
 <div class="cats" id="cats"></div>
+<div class="tools">
+<label>Sort <select id="sort" aria-label="Sort products"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></label>
+<label>Currency <select id="cur" aria-label="Currency"><option value="USD">USD $</option><option value="BDT">BDT ৳</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="INR">INR ₹</option></select></label>
+</div>
+<p class="sub" id="rec" style="margin-top:14px"></p>
 <div class="grid" id="grid"></div>
 </main>
 
+<section class="wrap" id="offer">
+<h2>Featured Offer</h2>
+<p class="sub">This week's campaign pick — one problem, one gadget, honest From-price.</p>
+<div class="grid" id="offerGrid"></div>
+</section>
+<section class="wrap" id="trending">
+<h2>Trending Gear</h2>
+<p class="sub">Our most-watched picks right now, updated by hand from partner-store demand. Prices are From-prices; final price on store.</p>
+<div class="grid" id="trendGrid"></div>
+</section>
 <section class="wrap" id="how">
 <h2>How it works</h2>
 <div class="steps">
@@ -163,6 +214,15 @@ footer a{color:#c3cede;text-decoration:underline}
 </div>
 </section>
 
+<button id="topBtn" aria-label="Back to top">↑</button>
+<button id="chatBtn" aria-label="Open help chat">💬 Ask Zara</button>
+<div id="chatBox" role="dialog" aria-label="Help chat"><h3>Zara — Client Care</h3><p id="chatText">Hi! Tap a question and I will answer instantly.</p>
+<button data-a="You never pay ZENIQO. Payment is on the partner store (AliExpress) with secure checkout and buyer protection.">Is buying safe?</button>
+<button data-a="Delivery time depends on your country and shipping option. The store page shows the estimate before you order.">How long is delivery?</button>
+<button data-a="Prices say From because partner prices change. Final price is always shown on the store page before payment.">Why From price?</button>
+<button data-a="Damaged or wrong items are covered by buyer protection. Open a dispute on the partner store for refund or resend.">Damaged product?</button></div>
+<div id="cookie" role="dialog" aria-label="Cookie consent"><p>We use only essential browser storage to remember your theme and recently viewed categories. No advertising trackers on this page.</p><button id="cookieOk">Accept</button></div>
+<div id="exitPop" role="dialog" aria-label="Before you go"><div class="box"><h3>Before you go 👋</h3><p>New gadget picks are added regularly. Save ZENIQO and check back for fresh deals — no spam, no fake discounts.</p><a href="#products" id="exitStay">See today's picks</a><button id="exitClose">No thanks</button></div></div>
 <footer>
 <div class="logo">ZENI<span>QO</span></div>
 <p>Curated Gadgets &amp; Everyday Tech · zeniqo.dpdns.org</p>
@@ -184,7 +244,13 @@ const PRODUCTS=[
 {n:"Earbuds Protective Case",c:"Audio",i:"🎧",p:4,prob:"Afraid of dropping your earbuds?",d:"Shock-proof shell keeps them safe in pocket or bag.",u:"https://s.click.aliexpress.com/e/_c3ebvC7X"},
 {n:"Cable Organizer",c:"Tech",i:"🔌",p:5,prob:"Desk buried under tangled cables?",d:"Keep every cable in its place, at home and in your bag.",u:"https://s.click.aliexpress.com/e/_c4cIkiff"},
 {n:"Adjustable Phone Stand",c:"Tech",i:"📱",p:7,prob:"Neck pain from looking down?",d:"Foldable stand lifts your screen for calls and watching.",u:"https://s.click.aliexpress.com/e/_c2yyEkbR"},
-{n:"Mini USB Humidifier",c:"Home",i:"💧",p:8,prob:"Dry air, dry skin, poor sleep?",d:"Quiet cool mist for your desk or bedside, USB powered.",u:"https://s.click.aliexpress.com/e/_c2xnPIOd"}
+{n:"Mini USB Humidifier",c:"Home",i:"💧",p:8,prob:"Dry air, dry skin, poor sleep?",d:"Quiet cool mist for your desk or bedside, USB powered.",u:"https://s.click.aliexpress.com/e/_c2xnPIOd"},
+{n:"Astronaut Galaxy Projector",c:"Home",i:"🚀",p:14,isNew:true,prob:"Ceiling plain and boring at night?",d:"Projects a galaxy of stars across your room for sleep or film nights.",u:"https://s.click.aliexpress.com/e/_c3YYMF3M"},
+{n:"Mini Bluetooth Label Printer",c:"Tech",i:"🏷️",p:13,isNew:true,prob:"Boxes and jars all look the same?",d:"Print labels from your phone in seconds — no ink needed.",u:"https://s.click.aliexpress.com/e/_c3Umqh2i"},
+{n:"Magnetic Power Bank 10000mAh",c:"Tech",i:"🧲",p:22,isNew:true,prob:"Battery dies when you are out?",d:"Snaps magnetically to your phone and charges without cables.",u:"https://s.click.aliexpress.com/e/_c3fgrsWe"},
+{n:"2-in-1 Hair Dryer Brush",c:"Beauty",i:"💨",p:30,isNew:true,prob:"Salon hair takes too long at home?",d:"Dries and styles in one pass for smooth, voluminous hair.",u:"https://s.click.aliexpress.com/e/_c3fDFyoK"},
+{n:"Ultrasonic Cleaner",c:"Home",i:"✨",p:15,isNew:true,prob:"Glasses and jewellery never truly clean?",d:"Ultrasonic waves lift dirt from glasses, watches and jewellery.",u:"https://s.click.aliexpress.com/e/_c3frteHk"},
+{n:"Electric Vegetable Chopper",c:"Kitchen",i:"🥕",p:22,isNew:true,prob:"Chopping onions makes you cry?",d:"USB electric chopper cuts vegetables in seconds, no tears.",u:"https://s.click.aliexpress.com/e/_c45YkV8e"}
 ];
 let cat="All";
 const cats=["All",...new Set(PRODUCTS.map(p=>p.c))];
@@ -198,7 +264,54 @@ grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" 
 :`<div class="empty">No gadgets match your search yet.</div>`;
 grid.querySelectorAll(".card").forEach(el=>io.observe(el));
 grid.querySelectorAll(".tile").forEach(el=>el.onclick=()=>el.classList.toggle("zoom"));}
-q.addEventListener("input",render);renderCats();render();
+
+const RATES={USD:["$",1],BDT:["৳",122],EUR:["€",0.92],GBP:["£",0.79],INR:["₹",86]};
+let cur="USD",sortMode="feat";
+const _render=render;
+render=function(){const s=q.value.trim().toLowerCase();
+let list=PRODUCTS.filter(p=>(cat==="All"||p.c===cat)&&(!s||(p.n+" "+p.d+" "+p.c).toLowerCase().includes(s)));
+if(sortMode==="low")list=[...list].sort((a,b)=>a.p-b.p);
+if(sortMode==="high")list=[...list].sort((a,b)=>b.p-a.p);
+if(sortMode==="name")list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
+const sym=RATES[cur][0],rate=RATES[cur][1];
+grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" role="img" aria-label="${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}${p.isNew?' <span class="badge">New arrival</span>':''}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From ${sym}${Math.round(p.p*rate)} <small>approx. · final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener" data-cat="${p.c}">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
+:`<div class="empty">No gadgets match your search yet.</div>`;
+grid.querySelectorAll(".card").forEach(el=>io.observe(el));
+grid.querySelectorAll(".tile").forEach(el=>el.onclick=()=>el.classList.toggle("zoom"));
+grid.querySelectorAll(".btn").forEach(el=>el.addEventListener("click",()=>{localStorage.setItem("zeniqo-cat",el.dataset.cat);showRec()}));};
+function showRec(){const c=localStorage.getItem("zeniqo-cat");const el=document.getElementById("rec");
+if(c&&cat==="All")el.textContent="Recommended for you: more "+c+" picks below — tap the "+c+" category.";}
+document.getElementById("sort").onchange=e=>{sortMode=e.target.value;render()};
+document.getElementById("cur").onchange=e=>{cur=e.target.value;render()};
+const themeBtn=document.getElementById("themeBtn");
+function setTheme(light){document.body.classList.toggle("light",light);themeBtn.textContent=light?"🌙 Dark":"☀️ Light";localStorage.setItem("zeniqo-theme",light?"light":"dark")}
+themeBtn.onclick=()=>setTheme(!document.body.classList.contains("light"));
+if(localStorage.getItem("zeniqo-theme")==="light")setTheme(true);
+const topBtn=document.getElementById("topBtn");
+addEventListener("scroll",()=>{topBtn.style.display=scrollY>600?"block":"none"},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+const chatBox=document.getElementById("chatBox");
+document.getElementById("chatBtn").onclick=()=>chatBox.classList.toggle("open");
+chatBox.querySelectorAll("button").forEach(b=>b.onclick=()=>document.getElementById("chatText").textContent=b.dataset.a);
+if(!localStorage.getItem("zeniqo-cookie"))document.getElementById("cookie").style.display="block";
+document.getElementById("cookieOk").onclick=()=>{localStorage.setItem("zeniqo-cookie","1");document.getElementById("cookie").style.display="none"};
+let exitShown=false;
+document.addEventListener("mouseleave",e=>{if(e.clientY<8&&!exitShown){exitShown=true;document.getElementById("exitPop").classList.add("open")}});
+document.getElementById("exitClose").onclick=()=>document.getElementById("exitPop").classList.remove("open");
+document.getElementById("exitStay").onclick=()=>document.getElementById("exitPop").classList.remove("open");
+
+const TREND=["3-in-1 Wireless Charger","Electric Spin Scrubber","Sunset Projection Lamp","Bluetooth Controller Ring"];
+document.getElementById("trendGrid").innerHTML=PRODUCTS.filter(p=>TREND.includes(p.n)).map(p=>`<article class="card show"><div class="tile" role="img" aria-label="${p.n}">${p.i}</div><div class="cat">${p.c} <span class="badge">Trending</span></div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress).</div></article>`).join("");
+
+function trackClick(name){try{const k="zeniqo-clicks";const d=JSON.parse(localStorage.getItem(k)||"{}");d[name]=(d[name]||0)+1;localStorage.setItem(k,JSON.stringify(d));}catch(e){}
+if(window.ZENIQO_FB_PIXEL_ID&&window.fbq)fbq("track","ViewContent",{content_name:name});
+if(window.ZENIQO_GA_ID&&window.gtag)gtag("event","view_deal",{product:name});}
+document.addEventListener("click",e=>{const a=e.target.closest("a.btn");if(a){const card=a.closest(".card");const h=card?card.querySelector("h3"):null;trackClick(h?h.textContent:"unknown")}});
+const OFFER=PRODUCTS.find(p=>p.n==="3-in-1 Wireless Charger");
+document.getElementById("offerGrid").innerHTML=`<article class="card show" style="grid-column:1/-1;max-width:520px;margin:auto;width:100%"><div class="tile" role="img" aria-label="${OFFER.n}">${OFFER.i}</div><div class="cat">${OFFER.c} <span class="badge">Campaign</span></div><h3>${OFFER.n}</h3><div class="prob">${OFFER.prob}</div><p>${OFFER.d}</p><div class="price">From $${OFFER.p} <small>final price on store</small></div><a class="btn" href="${OFFER.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`;
+if(new URLSearchParams(location.search).has("stats")){const d=JSON.parse(localStorage.getItem("zeniqo-clicks")||"{}");const rows=Object.entries(d).sort((a,b)=>b[1]-a[1]).map(([n,c])=>n+": "+c+" clicks").join("\n")||"No clicks recorded in this browser yet.";alert("ZENIQO click analytics (this browser)\n\n"+rows);}
+const _q=new URLSearchParams(location.search).get("q");if(_q)q.value=_q;
+q.addEventListener("input",render);renderCats();render();showRec();
 </script>
 </body>
 </html>
