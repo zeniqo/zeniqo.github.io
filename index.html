@@ -14,24 +14,23 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#050816">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
-:root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#aeb9d4;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
+:root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Open Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-h1,h2,h3,.logo{font-family:"Poppins",system-ui,sans-serif;line-height:1.18}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+h1,h2,h3,.logo{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.18}
 a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;background:rgba(5,8,22,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:20}
+header{position:sticky;top:0;background:rgba(5,8,22,.88);border-bottom:1px solid var(--line);z-index:20}
 .nav{max-width:1140px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px}
 .logo{font-size:27px;font-weight:800;letter-spacing:3px}
 .logo span{color:var(--orange)}
 .nav nav{display:flex;gap:24px;font-weight:600;font-size:15px;color:var(--muted)}
 .nav nav a{transition:color .2s}
 .nav nav a:hover{color:#fff}
-@media(max-width:640px){.nav nav{display:none}}
+@media(max-width:640px){.nav{padding:12px 14px}.logo{font-size:21px}.nav nav{gap:13px;font-size:13.5px}.nav nav a:nth-child(3),.nav nav a:nth-child(5){display:none}.hero-in{padding:44px 16px 52px}.stage{gap:10px}.float{padding:18px 10px}.float .ic{font-size:38px}.float:nth-child(2),.float:nth-child(4){margin-top:18px}.grid{grid-template-columns:1fr;gap:16px}.wrap{padding:16px}.search span{padding:15px 16px}}
 .hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 85% -10%,rgba(139,92,246,.42),transparent 62%),radial-gradient(760px 460px at 5% 110%,rgba(45,212,191,.28),transparent 60%),radial-gradient(560px 360px at 55% 0%,rgba(255,90,60,.22),transparent 60%),linear-gradient(160deg,#050816,#0a1030 58%,#071426)}
 .hero-in{max-width:1140px;margin:auto;padding:84px 20px 76px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr;padding:56px 20px}}
@@ -43,30 +42,30 @@ header{position:sticky;top:0;background:rgba(5,8,22,.88);backdrop-filter:blur(10
 .search input{flex:1;border:0;padding:15px 18px;font-size:16px;font-family:inherit;min-width:0;color:#141a24}
 .search span{background:var(--orange);color:#fff;font-weight:700;padding:15px 22px}
 .stage{perspective:900px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.float{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:26px 18px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.45);animation:bob 5s ease-in-out infinite;transition:transform .35s}
+.float{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:26px 18px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.45);transition:transform .35s}
 .float:hover{transform:rotateY(-10deg) rotateX(6deg) scale(1.04)}
 .float:nth-child(2){animation-delay:-1.2s;margin-top:34px}
 .float:nth-child(3){animation-delay:-2.4s}
 .float:nth-child(4){animation-delay:-3.6s;margin-top:34px}
 .float .ic{font-size:52px}
-.float b{display:block;font-family:"Poppins";margin-top:10px;font-size:15px}
+.float b{display:block;font-family:inherit;margin-top:10px;font-size:15px}
 .float small{color:var(--muted)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @media(prefers-reduced-motion:reduce){.float{animation:none}html{scroll-behavior:auto}}
 .trust{max-width:1140px;margin:auto;padding:34px 20px 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
 .trust div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
 .trust .ic{font-size:30px}
-.trust b{display:block;font-family:"Poppins";margin:8px 0 4px}
+.trust b{display:block;font-family:inherit;margin:8px 0 4px}
 .trust small{color:var(--muted)}
 .wrap{max-width:1140px;margin:auto;padding:20px}
 .wrap h2{font-size:clamp(26px,4vw,36px);text-align:center;margin:44px 0 10px}
 .sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto}
 .cats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:26px 0 6px}
-.chip{padding:10px 20px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;font:600 14.5px "Open Sans";color:var(--muted);transition:all .2s}
+.chip{padding:10px 20px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;font:600 14.5px inherit;color:var(--muted);transition:all .2s}
 .chip:hover{color:#fff;border-color:var(--blue)}
 .chip.on{background:linear-gradient(90deg,var(--orange),var(--violet));border-color:transparent;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px;padding:28px 0 56px}
-.card{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.035));backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:11px;opacity:0;transform:translateY(22px);transition:opacity .55s,transform .55s,border-color .25s,box-shadow .25s}
+.card{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:11px;opacity:0;transform:translateY(22px);transition:opacity .55s,transform .55s,border-color .25s,box-shadow .25s}
 .card.show{opacity:1;transform:none}
 .card:hover{border-color:#3a4a63;box-shadow:0 20px 44px rgba(0,0,0,.5)}
 .tile{font-size:56px;text-align:center;padding:30px 0;border-radius:16px;background:radial-gradient(240px 140px at 50% 0%,rgba(47,123,255,.28),transparent 70%),var(--panel2);cursor:zoom-in;transition:transform .35s;user-select:none}
@@ -75,19 +74,19 @@ header{position:sticky;top:0;background:rgba(5,8,22,.88);backdrop-filter:blur(10
 .card h3{font-size:19px}
 .card .prob{color:#ffd9bd;font-size:14px;font-weight:600}
 .card p{color:var(--muted);font-size:14.5px;flex:1}
-.price{font-family:"Poppins";font-size:23px;font-weight:700}
-.price small{color:var(--muted);font:400 12.5px "Open Sans"}
+.price{font-family:inherit;font-size:23px;font-weight:700}
+.price small{color:var(--muted);font:400 12.5px inherit}
 .btn{display:block;text-align:center;background:linear-gradient(90deg,var(--orange),#ff3d8a,var(--violet));color:#fff;font-weight:700;padding:15px;border-radius:13px;font-size:16px;transition:transform .18s,box-shadow .18s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,106,0,.35)}
 .btn:active{transform:scale(.98)}
 .note{font-size:12.5px;color:var(--muted);text-align:center}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:34px 0 56px}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px 24px;text-align:center}
-.step .n{width:48px;height:48px;margin:0 auto 14px;border-radius:50%;background:var(--blue);color:#fff;font:700 20px "Poppins";display:flex;align-items:center;justify-content:center}
+.step .n{width:48px;height:48px;margin:0 auto 14px;border-radius:50%;background:var(--blue);color:#fff;font:700 20px inherit;display:flex;align-items:center;justify-content:center}
 .step p{color:var(--muted);font-size:14.5px;margin-top:8px}
 .faq{max-width:780px;margin:30px auto 56px}
 .faq details{border:1px solid var(--line);border-radius:15px;padding:18px 20px;margin-bottom:12px;background:var(--panel)}
-.faq summary{font:600 16.5px "Poppins";cursor:pointer}
+.faq summary{font:600 16.5px inherit;cursor:pointer}
 .faq p{color:var(--muted);margin-top:9px;font-size:15px}
 .share{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 8px}
 .share a{border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;color:var(--muted);transition:all .2s}
@@ -102,23 +101,14 @@ body.light header{background:rgba(255,255,255,.94)}
 body.light footer{background:#eef2f8;color:#5b6b80}
 body.light footer .logo{color:#1c2430}
 .tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:18px 0 0}
-.tools select,.tools button{padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);font:600 14.5px "Open Sans";cursor:pointer}
+.tools select,.tools button{padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);font:600 14.5px inherit;cursor:pointer}
 #topBtn{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:22px;cursor:pointer;display:none;z-index:40;box-shadow:0 12px 26px rgba(0,0,0,.4)}
-#chatBtn{position:fixed;left:18px;bottom:18px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 15px "Open Sans";padding:14px 20px;cursor:pointer;z-index:40;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+#chatBtn{position:fixed;left:18px;bottom:18px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 15px inherit;padding:14px 20px;cursor:pointer;z-index:40;box-shadow:0 12px 26px rgba(0,0,0,.4)}
 #chatBox{position:fixed;left:18px;bottom:78px;width:min(330px,calc(100vw - 36px));background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;z-index:41;display:none;box-shadow:0 24px 50px rgba(0,0,0,.5)}
 #chatBox.open{display:block}
 #chatBox h3{margin-bottom:8px}
 #chatBox p{color:var(--muted);font-size:14.5px;margin-bottom:10px}
-#chatBox button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font:600 14px "Open Sans"}
-#cookie{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(560px,calc(100vw - 36px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;z-index:50;display:none;box-shadow:0 24px 50px rgba(0,0,0,.5)}
-#cookie p{color:var(--muted);font-size:14px;margin-bottom:10px}
-#cookie button{background:var(--orange);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}
-#exitPop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:60;padding:18px}
-#exitPop.open{display:flex}
-#exitPop .box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;max-width:420px;text-align:center}
-#exitPop p{color:var(--muted);margin:10px 0 18px}
-#exitPop a{display:block;background:var(--orange);color:#fff;font-weight:700;padding:14px;border-radius:12px;margin-bottom:10px}
-#exitPop button{background:none;border:0;color:var(--muted);cursor:pointer;font:600 14px "Open Sans"}
+#chatBox button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font:600 14px inherit}
 .badge{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:4px 10px}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 </style>
@@ -131,7 +121,7 @@ body.light footer .logo{color:#1c2430}
 window.ZENIQO_FB_PIXEL_ID="1106901669031917";
 window.ZENIQO_GA_ID="";
 if(window.ZENIQO_GA_ID){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+window.ZENIQO_GA_ID;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config",window.ZENIQO_GA_ID);}
-if(window.ZENIQO_FB_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",window.ZENIQO_FB_PIXEL_ID);fbq("track","PageView");}
+if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",window.ZENIQO_FB_PIXEL_ID);fbq("track","PageView");});}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is buying through ZENIQO safe?", "acceptedAnswer": {"@type": "Answer", "text": "You never pay ZENIQO. Payment, delivery and returns are handled by the partner store with secure checkout and buyer protection."}}, {"@type": "Question", "name": "Why do prices say From?", "acceptedAnswer": {"@type": "Answer", "text": "Partner prices change with sales and variants. The final price is shown on the store page before you pay."}}, {"@type": "Question", "name": "How long is shipping?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your country and shipping option. The store page shows the estimate before you order."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "ZENIQO gadget picks", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bluetooth Controller Ring"}, {"@type": "ListItem", "position": 2, "name": "3-in-1 Wireless Charger"}, {"@type": "ListItem", "position": 3, "name": "Electric Spin Scrubber"}, {"@type": "ListItem", "position": 4, "name": "Sunset Projection Lamp"}, {"@type": "ListItem", "position": 5, "name": "Magnetic Phone Holder"}, {"@type": "ListItem", "position": 6, "name": "LED Strip Lights"}, {"@type": "ListItem", "position": 7, "name": "Portable Blender"}, {"@type": "ListItem", "position": 8, "name": "Smart Watch Band"}, {"@type": "ListItem", "position": 9, "name": "Earbuds Protective Case"}, {"@type": "ListItem", "position": 10, "name": "Cable Organizer"}, {"@type": "ListItem", "position": 11, "name": "Adjustable Phone Stand"}, {"@type": "ListItem", "position": 12, "name": "Mini USB Humidifier"}, {"@type": "ListItem", "position": 13, "name": "Astronaut Galaxy Projector"}, {"@type": "ListItem", "position": 14, "name": "Mini Bluetooth Label Printer"}, {"@type": "ListItem", "position": 15, "name": "Magnetic Power Bank 10000mAh"}, {"@type": "ListItem", "position": 16, "name": "2-in-1 Hair Dryer Brush"}, {"@type": "ListItem", "position": 17, "name": "Ultrasonic Cleaner"}, {"@type": "ListItem", "position": 18, "name": "Electric Vegetable Chopper"}, {"@type": "ListItem", "position": 19, "name": "Wireless Car Tire Inflator"}, {"@type": "ListItem", "position": 20, "name": "Turbo Jet Air Duster"}, {"@type": "ListItem", "position": 21, "name": "Portable Handheld Fan"}, {"@type": "ListItem", "position": 22, "name": "Sonic Electric Toothbrush"}, {"@type": "ListItem", "position": 23, "name": "GDLYL HD65 Wireless Earbuds"}, {"@type": "ListItem", "position": 24, "name": "Ultra-Thin AMOLED Smartwatch"}]}</script>
@@ -147,6 +137,8 @@ if(window.ZENIQO_FB_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 <div class="kicker">Curated Gadgets &amp; Everyday Tech</div>
 <h1>Shop smarter.<br><span>Live better.</span></h1>
 <p>Curated gadgets that solve real everyday problems — honest From-prices, secure partner checkout, no fake reviews or discounts.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn" style="padding:14px 26px" href="#products">Explore Trending Deals</a><a class="btn" style="padding:14px 26px;background:transparent;border:1.5px solid var(--line)" href="#how">How it works</a></div>
+<p style="font-size:13px;color:var(--muted);margin-top:14px">Affiliate links: ZENIQO may earn a commission at no extra cost to you. Final price on the partner store.</p>
 <div class="search"><input id="q" type="search" placeholder="Search gadgets…" aria-label="Search gadgets"><span>Search</span></div>
 </div>
 <div class="stage" aria-hidden="true">
@@ -234,8 +226,6 @@ if(window.ZENIQO_FB_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=f
 <button data-a="Delivery time depends on your country and shipping option. The store page shows the estimate before you order.">How long is delivery?</button>
 <button data-a="Prices say From because partner prices change. Final price is always shown on the store page before payment.">Why From price?</button>
 <button data-a="Damaged or wrong items are covered by buyer protection. Open a dispute on the partner store for refund or resend.">Damaged product?</button></div>
-<div id="cookie" role="dialog" aria-label="Cookie consent"><p>We use only essential browser storage to remember your theme and recently viewed categories. No advertising trackers on this page.</p><button id="cookieOk">Accept</button></div>
-<div id="exitPop" role="dialog" aria-label="Before you go"><div class="box"><h3>Before you go 👋</h3><p>New gadget picks are added regularly. Save ZENIQO and check back for fresh deals — no spam, no fake discounts.</p><a href="#products" id="exitStay">See today's picks</a><button id="exitClose">No thanks</button></div></div>
 <section class="wrap" id="follow">
 <h2>Follow ZENIQO</h2>
 <p class="sub">Daily gadget picks, problem-solving ideas and new arrivals.</p>
@@ -323,12 +313,7 @@ topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 const chatBox=document.getElementById("chatBox");
 document.getElementById("chatBtn").onclick=()=>chatBox.classList.toggle("open");
 chatBox.querySelectorAll("button").forEach(b=>b.onclick=()=>document.getElementById("chatText").textContent=b.dataset.a);
-if(!localStorage.getItem("zeniqo-cookie"))document.getElementById("cookie").style.display="block";
-document.getElementById("cookieOk").onclick=()=>{localStorage.setItem("zeniqo-cookie","1");document.getElementById("cookie").style.display="none"};
-let exitShown=false;
-document.addEventListener("mouseleave",e=>{if(e.clientY<8&&!exitShown){exitShown=true;document.getElementById("exitPop").classList.add("open")}});
-document.getElementById("exitClose").onclick=()=>document.getElementById("exitPop").classList.remove("open");
-document.getElementById("exitStay").onclick=()=>document.getElementById("exitPop").classList.remove("open");
+
 
 const TREND=["3-in-1 Wireless Charger","Electric Spin Scrubber","Sunset Projection Lamp","Bluetooth Controller Ring"];
 document.getElementById("trendGrid").innerHTML=PRODUCTS.filter(p=>TREND.includes(p.n)).map(p=>`<article class="card show"><div class="tile" role="img" aria-label="${p.n}">${p.i}</div><div class="cat">${p.c} <span class="badge">Trending</span></div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress).</div></article>`).join("");
