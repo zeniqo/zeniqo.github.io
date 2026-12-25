@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
-<!-- zeniqo-design-2026-12-26-0223 -->
+<!-- zeniqo-design-2026-12-26-0323 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -159,6 +159,24 @@ header{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14p
 #chatBtn,#topBtn{bottom:calc(18px + env(safe-area-inset-bottom))}
 @media(max-width:640px){.tile{min-height:124px}.tile::before{width:108px;height:108px}.hero .btn{flex:1 1 150px;text-align:center}#chatBtn{padding:12px 16px;font-size:14px}.trust{grid-template-columns:1fr 1fr;padding:24px 14px 2px;gap:12px}.trust div{padding:16px 12px}}
 @media(prefers-reduced-motion:reduce){.card{opacity:1;transform:none}.float{animation:none}}
+
+/* Contrast, keyboard + mobile finish 2026-12-26 03:23 */
+::selection{background:var(--orange);color:#fff}
+.skip{position:absolute;left:16px;top:-60px;z-index:60;background:var(--orange);color:#fff;font-weight:700;padding:12px 18px;border-radius:0 0 12px 12px;transition:top .2s}
+.skip:focus{top:0}
+.search button{background:var(--orange);color:#fff;font:700 16px inherit;border:0;padding:15px 22px;cursor:pointer}
+.search button:hover{background:#e84a2e}
+.tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+body.light .card .prob{color:#c2410c}
+body.light .card .cat{color:#0f766e}
+body.light .badge{background:#0f766e}
+body.light .price small{color:#52657c}
+body.light footer a{color:#334155}
+body.light #chatBox{background:#ffffff}
+body.light .tools select,body.light .tools button{background:#fff}
+body.light .chip:hover{color:#1c2430}
+body.light .share a:hover{color:#1c2430}
+@media(max-width:640px){footer{padding-bottom:118px}.search button{padding:15px 16px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
@@ -175,6 +193,7 @@ if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeou
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "ZENIQO gadget picks", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bluetooth Controller Ring"}, {"@type": "ListItem", "position": 2, "name": "3-in-1 Wireless Charger"}, {"@type": "ListItem", "position": 3, "name": "Electric Spin Scrubber"}, {"@type": "ListItem", "position": 4, "name": "Sunset Projection Lamp"}, {"@type": "ListItem", "position": 5, "name": "Magnetic Phone Holder"}, {"@type": "ListItem", "position": 6, "name": "LED Strip Lights"}, {"@type": "ListItem", "position": 7, "name": "Portable Blender"}, {"@type": "ListItem", "position": 8, "name": "Smart Watch Band"}, {"@type": "ListItem", "position": 9, "name": "Earbuds Protective Case"}, {"@type": "ListItem", "position": 10, "name": "Cable Organizer"}, {"@type": "ListItem", "position": 11, "name": "Adjustable Phone Stand"}, {"@type": "ListItem", "position": 12, "name": "Mini USB Humidifier"}, {"@type": "ListItem", "position": 13, "name": "Astronaut Galaxy Projector"}, {"@type": "ListItem", "position": 14, "name": "Mini Bluetooth Label Printer"}, {"@type": "ListItem", "position": 15, "name": "Magnetic Power Bank 10000mAh"}, {"@type": "ListItem", "position": 16, "name": "2-in-1 Hair Dryer Brush"}, {"@type": "ListItem", "position": 17, "name": "Ultrasonic Cleaner"}, {"@type": "ListItem", "position": 18, "name": "Electric Vegetable Chopper"}, {"@type": "ListItem", "position": 19, "name": "Wireless Car Tire Inflator"}, {"@type": "ListItem", "position": 20, "name": "Turbo Jet Air Duster"}, {"@type": "ListItem", "position": 21, "name": "Portable Handheld Fan"}, {"@type": "ListItem", "position": 22, "name": "Sonic Electric Toothbrush"}, {"@type": "ListItem", "position": 23, "name": "GDLYL HD65 Wireless Earbuds"}, {"@type": "ListItem", "position": 24, "name": "Ultra-Thin AMOLED Smartwatch"}, {"@type": "ListItem", "position": 25, "name": "2500W Handheld Steam Cleaner"}, {"@type": "ListItem", "position": 26, "name": "Xiaomi Mijia Oral Irrigator 2 Water Flosser"}, {"@type": "ListItem", "position": 27, "name": "Electric Heated Neck & Shoulder Shawl"}]}</script>
 </head>
 <body>
+<a class="skip" href="#products">Skip to gadget picks</a>
 <header><div class="nav">
 <div class="logo">ZENI<span>QO</span></div>
 <nav><button id="themeBtn" aria-label="Toggle dark and light mode" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer">☀️ Light</button><a href="#products">Categories</a><a href="#how">Best Deals</a><a href="#faq">FAQ</a><a href="#about">About</a></nav>
@@ -187,7 +206,7 @@ if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeou
 <p>Curated gadgets that solve real everyday problems — honest From-prices, secure partner checkout, no fake reviews or discounts.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn" style="padding:14px 26px" href="#products">Explore Trending Deals</a><a class="btn" style="padding:14px 26px;background:transparent;border:1.5px solid var(--line)" href="#how">How it works</a></div>
 <p style="font-size:13px;color:var(--muted);margin-top:14px">Affiliate links: ZENIQO may earn a commission at no extra cost to you. Final price on the partner store.</p>
-<div class="search"><input id="q" type="search" placeholder="Search gadgets…" aria-label="Search gadgets"><span>Search</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search gadgets…" aria-label="Search gadgets"><button type="button" id="searchBtn">Search</button></div>
 </div>
 <div class="stage" aria-hidden="true">
 <div class="float"><div class="ic">🔋</div><b>3-in-1 Charger</b><small>One stand, all devices</small></div>
@@ -223,7 +242,7 @@ if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeou
 </section>
 <section class="wrap" id="trending">
 <h2>More Trending Gear</h2>
-<p class="sub">Our most-watched picks right now, updated by hand from partner-store demand. Prices are From-prices; final price on store.</p>
+<p class="sub">More hand-picked gear worth a look. Prices are From-prices; final price on store.</p>
 <div class="grid" id="trendGrid"></div>
 </section>
 <section class="wrap" id="compare"><h2>Compare Before You Buy</h2><p class="sub">A quick, honest look at three popular picks. Final specs and price are on the partner store page.</p><div class="steps"><div class="step"><h3>3-in-1 Wireless Charger</h3><p>Best for: tidy nightstand<br>From $15 · Tech</p></div><div class="step"><h3>Electric Spin Scrubber</h3><p>Best for: easier bathroom cleaning<br>From $18 · Home</p></div><div class="step"><h3>Magnetic Power Bank</h3><p>Best for: battery on the go<br>From $22 · Tech</p></div></div></section>
@@ -331,7 +350,7 @@ function renderCats(){catsEl.innerHTML=cats.map(c=>`<button class="chip ${c===ca
 catsEl.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderCats();render()});}
 function render(){const s=q.value.trim().toLowerCase();
 const list=PRODUCTS.filter(p=>(cat==="All"||p.c===cat)&&(!s||(p.n+" "+p.d+" "+p.c).toLowerCase().includes(s)));
-grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" data-cat="${p.c}" role="img" aria-label="${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
+grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" data-cat="${p.c}" role="button" tabindex="0" aria-label="Zoom visual for ${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
 :`<div class="empty">No gadgets match your search yet.</div>`;
 grid.querySelectorAll(".card").forEach(el=>io.observe(el));
 grid.querySelectorAll(".tile").forEach(el=>el.onclick=()=>el.classList.toggle("zoom"));}
@@ -345,7 +364,7 @@ if(sortMode==="low")list=[...list].sort((a,b)=>a.p-b.p);
 if(sortMode==="high")list=[...list].sort((a,b)=>b.p-a.p);
 if(sortMode==="name")list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
 const sym=RATES[cur][0],rate=RATES[cur][1];
-grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" data-cat="${p.c}" role="img" aria-label="${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}${p.isNew?' <span class="badge">New arrival</span>':''}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From ${sym}${cur==="USD"?(Number.isInteger(p.p)?p.p:p.p.toFixed(2)):Math.round(p.p*rate)} <small>${cur==="USD"?"":"approx. · "}final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener" data-cat="${p.c}">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
+grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" data-cat="${p.c}" role="button" tabindex="0" aria-label="Zoom visual for ${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}${p.isNew?' <span class="badge">New arrival</span>':''}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From ${sym}${cur==="USD"?(Number.isInteger(p.p)?p.p:p.p.toFixed(2)):Math.round(p.p*rate)} <small>${cur==="USD"?"":"approx. · "}final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener" data-cat="${p.c}">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
 :`<div class="empty">No gadgets match your search yet.</div>`;
 grid.querySelectorAll(".card").forEach(el=>io.observe(el));
 grid.querySelectorAll(".tile").forEach(el=>el.onclick=()=>el.classList.toggle("zoom"));
@@ -367,17 +386,21 @@ chatBox.querySelectorAll("button").forEach(b=>b.onclick=()=>document.getElementB
 
 
 const TREND=["3-in-1 Wireless Charger","Electric Spin Scrubber","Sunset Projection Lamp","Bluetooth Controller Ring"];
-document.getElementById("trendGrid").innerHTML=PRODUCTS.filter(p=>TREND.includes(p.n)).map(p=>`<article class="card show"><div class="tile" data-cat="${p.c}" role="img" aria-label="${p.n}">${p.i}</div><div class="cat">${p.c} <span class="badge">Trending</span></div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress).</div></article>`).join("");
+document.getElementById("trendGrid").innerHTML=PRODUCTS.filter(p=>TREND.includes(p.n)).map(p=>`<article class="card show"><div class="tile" data-cat="${p.c}" role="button" tabindex="0" aria-label="Zoom visual for ${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c} <span class="badge">Featured</span></div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress).</div></article>`).join("");
 
 function trackClick(name){try{const k="zeniqo-clicks";const d=JSON.parse(localStorage.getItem(k)||"{}");d[name]=(d[name]||0)+1;localStorage.setItem(k,JSON.stringify(d));}catch(e){}
 if(window.ZENIQO_FB_PIXEL_ID&&window.fbq)fbq("track","ViewContent",{content_name:name});
 if(window.ZENIQO_GA_ID&&window.gtag)gtag("event","view_deal",{product:name});}
 document.addEventListener("click",e=>{const a=e.target.closest("a.btn");if(a){const card=a.closest(".card");const h=card?card.querySelector("h3"):null;trackClick(h?h.textContent:"unknown")}});
 const OFFER=PRODUCTS.find(p=>p.n==="3-in-1 Wireless Charger");
-document.getElementById("offerGrid").innerHTML=`<article class="card show" style="grid-column:1/-1;max-width:520px;margin:auto;width:100%"><div class="tile" data-cat="${OFFER.c}" role="img" aria-label="${OFFER.n}">${OFFER.i}</div><div class="cat">${OFFER.c} <span class="badge">Campaign</span></div><h3>${OFFER.n}</h3><div class="prob">${OFFER.prob}</div><p>${OFFER.d}</p><div class="price">From $${OFFER.p} <small>final price on store</small></div><a class="btn" href="${OFFER.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`;
+document.getElementById("offerGrid").innerHTML=`<article class="card show" style="grid-column:1/-1;max-width:520px;margin:auto;width:100%"><div class="tile" data-cat="${OFFER.c}" role="button" tabindex="0" aria-label="Zoom visual for ${OFFER.n}" title="Tap to zoom">${OFFER.i}</div><div class="cat">${OFFER.c} <span class="badge">Campaign</span></div><h3>${OFFER.n}</h3><div class="prob">${OFFER.prob}</div><p>${OFFER.d}</p><div class="price">From $${OFFER.p} <small>final price on store</small></div><a class="btn" href="${OFFER.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`;
 if(new URLSearchParams(location.search).has("stats")){const d=JSON.parse(localStorage.getItem("zeniqo-clicks")||"{}");const rows=Object.entries(d).sort((a,b)=>b[1]-a[1]).map(([n,c])=>n+": "+c+" clicks").join("\n")||"No clicks recorded in this browser yet.";alert("ZENIQO click analytics (this browser)\n\n"+rows);}
 const _q=new URLSearchParams(location.search).get("q");if(_q)q.value=_q;
 q.addEventListener("input",render);renderCats();render();showRec();
+
+document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest(".tile");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();t.classList.toggle("zoom")}});
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#trendGrid .tile,#offerGrid .tile");if(t)t.classList.toggle("zoom")});
+document.getElementById("searchBtn").onclick=()=>document.getElementById("products").scrollIntoView({behavior:"smooth"});
 </script>
 </body>
 </html>
