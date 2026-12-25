@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZENIQO — Curated Gadgets & Everyday Tech</title>
 <meta name="description" content="ZENIQO — premium curated gadgets that solve everyday problems. Honest From-prices, secure partner checkout, buyer protection, worldwide delivery.">
 <meta name="robots" content="index,follow">
@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
-<!-- zeniqo-design-2026-12-26-0423 -->
+<!-- zeniqo-design-2026-12-26-0523 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -190,6 +190,34 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .card .btn:active{transform:scale(.98)}
 @media(max-width:640px){.chip{padding:10px 16px}.nav nav a{display:inline-flex;align-items:center}}
 @media(prefers-reduced-motion:reduce){.card .btn:active{transform:none}}
+
+/* Readability + wide Best Pick + small-screen finish 2026-12-26 05:23 */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#chatBox{background:rgba(13,20,48,.97);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);max-height:calc(100dvh - 112px);overflow:auto;border-color:rgba(45,212,191,.45)}
+#chatBox button{min-height:44px}
+body.light .hero p{color:#c3cede}
+body.light .float b{color:#fff}
+body.light .float small{color:#c2cdea}
+.tools label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--muted)}
+.tools select option{color:#141a24;background:#fff}
+.faq summary{min-height:44px;display:flex;align-items:center}
+.tile.zoom{transform:scale(1.045) rotate(-2deg)}
+@media(min-width:760px){
+#offerGrid .card{max-width:880px!important;display:grid;grid-template-columns:260px 1fr;column-gap:26px;align-items:start}
+#offerGrid .tile{grid-row:1/span 8;height:100%;min-height:300px;font-size:84px}
+#offerGrid .card>*:not(.tile){grid-column:2}
+}
+@media(max-width:640px){
+.hero-in{padding-top:40px}
+.stage{gap:12px}
+.float{padding:16px 8px}
+#chatBtn{padding:11px 15px;font-size:13.5px;left:12px}
+#topBtn{right:12px;width:48px;height:48px}
+#chatBox{left:12px;bottom:calc(72px + env(safe-area-inset-bottom));width:min(330px,calc(100vw - 24px))}
+.tools{gap:8px}
+.tools select{padding:10px 12px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
