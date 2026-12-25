@@ -15,6 +15,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
+<!-- zeniqo-design-2026-12-26-0123 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -111,6 +112,33 @@ body.light footer .logo{color:#1c2430}
 #chatBox button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font:600 14px inherit}
 .badge{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:4px 10px}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* Colourful glass + 3D polish 2026-12-26 */
+body{background:radial-gradient(900px 600px at 100% 0%,rgba(139,92,246,.16),transparent 60%),radial-gradient(800px 560px at 0% 38%,rgba(45,212,191,.12),transparent 60%),radial-gradient(700px 520px at 90% 78%,rgba(255,90,60,.10),transparent 60%),var(--bg)}
+body.light{background:radial-gradient(900px 600px at 100% 0%,rgba(139,92,246,.10),transparent 60%),radial-gradient(800px 560px at 0% 38%,rgba(45,212,191,.10),transparent 60%),#fff}
+.wrap h2::after{content:"";display:block;width:76px;height:4px;border-radius:99px;margin:14px auto 0;background:linear-gradient(90deg,var(--orange),#ff3d8a,var(--violet),var(--blue))}
+.card{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 34px rgba(0,0,0,.28)}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--orange),#ff3d8a,var(--violet))}
+.card:nth-child(3n+2)::before{background:linear-gradient(90deg,var(--blue),#38bdf8,var(--violet))}
+.card:nth-child(3n)::before{background:linear-gradient(90deg,var(--gold),var(--orange),#ff3d8a)}
+@media(hover:hover){.card.show:hover{transform:translateY(-7px) rotateX(2deg);border-color:rgba(45,212,191,.55);box-shadow:0 28px 54px rgba(0,0,0,.5),0 0 0 1px rgba(45,212,191,.18)}}
+.tile{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -22px 34px rgba(0,0,0,.22);text-shadow:0 14px 26px rgba(0,0,0,.42)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.20),transparent 42%,transparent 72%,rgba(255,255,255,.08));pointer-events:none}
+.tile[data-cat="Tech"]{background:radial-gradient(240px 150px at 50% 0%,rgba(45,212,191,.48),transparent 72%),linear-gradient(155deg,rgba(56,189,248,.30),rgba(139,92,246,.24))}
+.tile[data-cat="Home"]{background:radial-gradient(240px 150px at 50% 0%,rgba(250,204,21,.44),transparent 72%),linear-gradient(155deg,rgba(255,122,89,.32),rgba(255,61,138,.22))}
+.tile[data-cat="Kitchen"]{background:radial-gradient(240px 150px at 50% 0%,rgba(255,122,89,.50),transparent 72%),linear-gradient(155deg,rgba(250,204,21,.28),rgba(255,90,60,.24))}
+.tile[data-cat="Wearables"]{background:radial-gradient(240px 150px at 50% 0%,rgba(139,92,246,.52),transparent 72%),linear-gradient(155deg,rgba(255,61,138,.28),rgba(56,189,248,.22))}
+.tile[data-cat="Audio"]{background:radial-gradient(240px 150px at 50% 0%,rgba(255,61,138,.46),transparent 72%),linear-gradient(155deg,rgba(139,92,246,.30),rgba(45,212,191,.20))}
+.tile[data-cat="Beauty"]{background:radial-gradient(240px 150px at 50% 0%,rgba(255,183,122,.50),transparent 72%),linear-gradient(155deg,rgba(255,61,138,.26),rgba(250,204,21,.22))}
+.tile[data-cat="Car"]{background:radial-gradient(240px 150px at 50% 0%,rgba(56,189,248,.50),transparent 72%),linear-gradient(155deg,rgba(45,212,191,.26),rgba(250,204,21,.20))}
+.float{box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 24px 50px rgba(0,0,0,.45)}
+.float:nth-child(1){border-color:rgba(45,212,191,.55)}.float:nth-child(2){border-color:rgba(250,204,21,.55)}
+.float:nth-child(3){border-color:rgba(255,122,89,.60)}.float:nth-child(4){border-color:rgba(139,92,246,.65)}
+.trust div,.step{box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 14px 32px rgba(0,0,0,.24)}
+.chip,.share a,.tools select,.tools button{min-height:44px}
+.nav nav a{padding:10px 2px}
+@media(max-width:640px){.tile{font-size:50px;padding:26px 0}.card{padding:21px}.hero h1{letter-spacing:-.5px}}
+@media(prefers-reduced-motion:reduce){.card,.tile,.float{transition:none}.card.show:hover,.float:hover{transform:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
@@ -280,7 +308,7 @@ function renderCats(){catsEl.innerHTML=cats.map(c=>`<button class="chip ${c===ca
 catsEl.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderCats();render()});}
 function render(){const s=q.value.trim().toLowerCase();
 const list=PRODUCTS.filter(p=>(cat==="All"||p.c===cat)&&(!s||(p.n+" "+p.d+" "+p.c).toLowerCase().includes(s)));
-grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" role="img" aria-label="${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
+grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" data-cat="${p.c}" role="img" aria-label="${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
 :`<div class="empty">No gadgets match your search yet.</div>`;
 grid.querySelectorAll(".card").forEach(el=>io.observe(el));
 grid.querySelectorAll(".tile").forEach(el=>el.onclick=()=>el.classList.toggle("zoom"));}
@@ -294,7 +322,7 @@ if(sortMode==="low")list=[...list].sort((a,b)=>a.p-b.p);
 if(sortMode==="high")list=[...list].sort((a,b)=>b.p-a.p);
 if(sortMode==="name")list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
 const sym=RATES[cur][0],rate=RATES[cur][1];
-grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" role="img" aria-label="${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}${p.isNew?' <span class="badge">New arrival</span>':''}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From ${sym}${cur==="USD"?(Number.isInteger(p.p)?p.p:p.p.toFixed(2)):Math.round(p.p*rate)} <small>${cur==="USD"?"":"approx. · "}final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener" data-cat="${p.c}">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
+grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" data-cat="${p.c}" role="img" aria-label="${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}${p.isNew?' <span class="badge">New arrival</span>':''}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From ${sym}${cur==="USD"?(Number.isInteger(p.p)?p.p:p.p.toFixed(2)):Math.round(p.p*rate)} <small>${cur==="USD"?"":"approx. · "}final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener" data-cat="${p.c}">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
 :`<div class="empty">No gadgets match your search yet.</div>`;
 grid.querySelectorAll(".card").forEach(el=>io.observe(el));
 grid.querySelectorAll(".tile").forEach(el=>el.onclick=()=>el.classList.toggle("zoom"));
@@ -316,14 +344,14 @@ chatBox.querySelectorAll("button").forEach(b=>b.onclick=()=>document.getElementB
 
 
 const TREND=["3-in-1 Wireless Charger","Electric Spin Scrubber","Sunset Projection Lamp","Bluetooth Controller Ring"];
-document.getElementById("trendGrid").innerHTML=PRODUCTS.filter(p=>TREND.includes(p.n)).map(p=>`<article class="card show"><div class="tile" role="img" aria-label="${p.n}">${p.i}</div><div class="cat">${p.c} <span class="badge">Trending</span></div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress).</div></article>`).join("");
+document.getElementById("trendGrid").innerHTML=PRODUCTS.filter(p=>TREND.includes(p.n)).map(p=>`<article class="card show"><div class="tile" data-cat="${p.c}" role="img" aria-label="${p.n}">${p.i}</div><div class="cat">${p.c} <span class="badge">Trending</span></div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress).</div></article>`).join("");
 
 function trackClick(name){try{const k="zeniqo-clicks";const d=JSON.parse(localStorage.getItem(k)||"{}");d[name]=(d[name]||0)+1;localStorage.setItem(k,JSON.stringify(d));}catch(e){}
 if(window.ZENIQO_FB_PIXEL_ID&&window.fbq)fbq("track","ViewContent",{content_name:name});
 if(window.ZENIQO_GA_ID&&window.gtag)gtag("event","view_deal",{product:name});}
 document.addEventListener("click",e=>{const a=e.target.closest("a.btn");if(a){const card=a.closest(".card");const h=card?card.querySelector("h3"):null;trackClick(h?h.textContent:"unknown")}});
 const OFFER=PRODUCTS.find(p=>p.n==="3-in-1 Wireless Charger");
-document.getElementById("offerGrid").innerHTML=`<article class="card show" style="grid-column:1/-1;max-width:520px;margin:auto;width:100%"><div class="tile" role="img" aria-label="${OFFER.n}">${OFFER.i}</div><div class="cat">${OFFER.c} <span class="badge">Campaign</span></div><h3>${OFFER.n}</h3><div class="prob">${OFFER.prob}</div><p>${OFFER.d}</p><div class="price">From $${OFFER.p} <small>final price on store</small></div><a class="btn" href="${OFFER.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`;
+document.getElementById("offerGrid").innerHTML=`<article class="card show" style="grid-column:1/-1;max-width:520px;margin:auto;width:100%"><div class="tile" data-cat="${p.c}" role="img" aria-label="${OFFER.n}">${OFFER.i}</div><div class="cat">${OFFER.c} <span class="badge">Campaign</span></div><h3>${OFFER.n}</h3><div class="prob">${OFFER.prob}</div><p>${OFFER.d}</p><div class="price">From $${OFFER.p} <small>final price on store</small></div><a class="btn" href="${OFFER.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`;
 if(new URLSearchParams(location.search).has("stats")){const d=JSON.parse(localStorage.getItem("zeniqo-clicks")||"{}");const rows=Object.entries(d).sort((a,b)=>b[1]-a[1]).map(([n,c])=>n+": "+c+" clicks").join("\n")||"No clicks recorded in this browser yet.";alert("ZENIQO click analytics (this browser)\n\n"+rows);}
 const _q=new URLSearchParams(location.search).get("q");if(_q)q.value=_q;
 q.addEventListener("input",render);renderCats();render();showRec();
