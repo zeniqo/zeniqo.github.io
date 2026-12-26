@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
-<!-- zeniqo-design-2026-12-26-0923 -->
+<!-- zeniqo-design-2026-12-26-1023 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -273,6 +273,25 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .search input::placeholder{color:#7a8799}
 @media(max-width:640px){.tools{flex-direction:column;align-items:stretch}.tools label{justify-content:space-between}.tools select{flex:1;min-height:48px}.share a{flex:1 1 42%;text-align:center;justify-content:center;display:inline-flex;align-items:center}}
 @media(prefers-reduced-motion:reduce){.step,.trust div,.share a{transition:none}.step:hover,.trust div:hover,.share a:hover{transform:none}}
+
+/* Hero glow, button shine, badge + footer finish 2026-12-26 10:23 */
+.stage{position:relative}
+.stage::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(45,212,191,.28),transparent 55%),radial-gradient(circle at 75% 70%,rgba(255,90,60,.26),transparent 55%),radial-gradient(circle at 60% 20%,rgba(139,92,246,.30),transparent 60%);filter:blur(28px);pointer-events:none}
+.float{position:relative;backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3)}
+.search{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,var(--orange),#ff3d8a,var(--violet),var(--blue)) border-box}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .55s;pointer-events:none}
+@media(hover:hover){.btn:hover::after{transform:translateX(120%)}}
+.badge{background:linear-gradient(90deg,var(--orange),#ff3d8a);box-shadow:0 6px 16px rgba(255,61,138,.35)}
+#trendGrid .badge{background:linear-gradient(90deg,var(--blue),#38bdf8)}
+#offerGrid .badge{background:linear-gradient(90deg,var(--violet),#ff3d8a)}
+footer{position:relative}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--blue),var(--violet),#ff3d8a,var(--orange),var(--gold))}
+#guides .step p a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:8px 16px;border:1.5px solid rgba(45,212,191,.55);border-radius:999px;font-weight:700;background:rgba(45,212,191,.10)}
+#compare .step p{font-size:15px}
+#follow .btn.ghost{min-height:52px}
+@media(max-width:640px){.hero-in .btn{min-height:52px}.stage::before{inset:4% 0}.search button{min-height:52px}}
+@media(prefers-reduced-motion:reduce){.btn::after{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
