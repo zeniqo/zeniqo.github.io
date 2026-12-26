@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
-<!-- zeniqo-design-2026-12-26-0523 -->
+<!-- zeniqo-design-2026-12-26-0623 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -218,6 +218,23 @@ body.light .float small{color:#c2cdea}
 .tools{gap:8px}
 .tools select{padding:10px 12px}
 }
+
+/* Results status, mobile chip rail + honest labels 2026-12-26 06:23 */
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stats span{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:600 13.5px inherit;color:#e6ecfa}
+.stats b{color:var(--gold)}
+#resultCount{display:flex;justify-content:center;margin:16px auto 0}
+#resultCount span{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(255,90,60,.14),rgba(139,92,246,.14),rgba(45,212,191,.14));color:var(--muted);font:600 13.5px inherit}
+#resultCount b{color:var(--text)}
+.empty{border:1.5px dashed var(--line);border-radius:20px;padding:44px 22px;background:var(--panel)}
+.empty button{margin-top:16px;padding:13px 24px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--orange),#ff3d8a,var(--violet));color:#fff;font:700 15px inherit;cursor:pointer;min-height:48px}
+#themeBtn{min-height:44px;padding:10px 4px}
+@media(max-width:640px){
+.cats{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:22px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start}
+.stats span{padding:8px 12px;font-size:12.5px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
@@ -237,7 +254,7 @@ if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeou
 <a class="skip" href="#products">Skip to gadget picks</a>
 <header><div class="nav">
 <div class="logo">ZENI<span>QO</span></div>
-<nav><button id="themeBtn" aria-label="Toggle dark and light mode" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer">☀️ Light</button><a href="#products">Categories</a><a href="#how">Best Deals</a><a href="#faq">FAQ</a><a href="#about">About</a></nav>
+<nav><button id="themeBtn" aria-label="Toggle dark and light mode" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer">☀️ Light</button><a href="#products">Categories</a><a href="#offer">Best Picks</a><a href="#faq">FAQ</a><a href="#about">About</a></nav>
 </div></header>
 
 <section class="hero"><div class="hero-in">
@@ -247,6 +264,7 @@ if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeou
 <p>Curated gadgets that solve real everyday problems — honest From-prices, secure partner checkout, no fake reviews or discounts.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn" style="padding:14px 26px" href="#products">Explore Trending Deals</a><a class="btn" style="padding:14px 26px;background:transparent;border:1.5px solid var(--line)" href="#how">How it works</a></div>
 <p style="font-size:13px;color:var(--muted);margin-top:14px">Affiliate links: ZENIQO may earn a commission at no extra cost to you. Final price on the partner store.</p>
+<div class="stats" id="heroStats" aria-label="Shop highlights"></div>
 <div class="search"><input id="q" type="search" placeholder="Search gadgets…" aria-label="Search gadgets"><button type="button" id="searchBtn">Search</button></div>
 </div>
 <div class="stage" aria-hidden="true">
@@ -266,12 +284,13 @@ if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeou
 
 <main class="wrap" id="products">
 <h2>Trending Deals</h2>
-<p class="sub">Tap a product image to zoom. View Deal opens the partner store, where you buy safely.</p>
+<p class="sub">Tap a product visual to zoom. View Deal opens the partner store, where you buy safely.</p>
 <div class="cats" id="cats"></div>
 <div class="tools">
 <label>Sort <select id="sort" aria-label="Sort products"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></label>
 <label>Currency <select id="cur" aria-label="Currency"><option value="USD">USD $</option><option value="BDT">BDT ৳</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="INR">INR ₹</option></select></label>
 </div>
+<p id="resultCount" role="status" aria-live="polite"></p>
 <p class="sub" id="rec" style="margin-top:14px"></p>
 <div class="grid" id="grid"></div><noscript><p class="sub">Please enable JavaScript to browse the gadget picks. Affiliate links: ZENIQO may earn a commission at no extra cost to you.</p></noscript>
 </main>
@@ -394,7 +413,7 @@ function renderCats(){catsEl.innerHTML=cats.map(c=>`<button class="chip ${c===ca
 catsEl.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderCats();render()});}
 function render(){const s=q.value.trim().toLowerCase();
 const list=PRODUCTS.filter(p=>(cat==="All"||p.c===cat)&&(!s||(p.n+" "+p.d+" "+p.c).toLowerCase().includes(s)));
-grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" data-cat="${p.c}" role="button" tabindex="0" aria-label="Zoom visual for ${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
+grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" data-cat="${p.c}" role="button" tabindex="0" aria-label="Zoom visual for ${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener" aria-label="View deal for ${p.n}, from $${p.p} on partner store">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
 :`<div class="empty">No gadgets match your search yet.</div>`;
 grid.querySelectorAll(".card").forEach(el=>io.observe(el));
 grid.querySelectorAll(".tile").forEach(el=>el.onclick=()=>el.classList.toggle("zoom"));}
@@ -408,8 +427,10 @@ if(sortMode==="low")list=[...list].sort((a,b)=>a.p-b.p);
 if(sortMode==="high")list=[...list].sort((a,b)=>b.p-a.p);
 if(sortMode==="name")list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
 const sym=RATES[cur][0],rate=RATES[cur][1];
-grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" data-cat="${p.c}" role="button" tabindex="0" aria-label="Zoom visual for ${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}${p.isNew?' <span class="badge">New arrival</span>':''}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From ${sym}${cur==="USD"?(Number.isInteger(p.p)?p.p:p.p.toFixed(2)):Math.round(p.p*rate)} <small>${cur==="USD"?"":"approx. · "}final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener" data-cat="${p.c}">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
-:`<div class="empty">No gadgets match your search yet.</div>`;
+grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="tile" data-cat="${p.c}" role="button" tabindex="0" aria-label="Zoom visual for ${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c}${p.isNew?' <span class="badge">New arrival</span>':''}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From ${sym}${cur==="USD"?(Number.isInteger(p.p)?p.p:p.p.toFixed(2)):Math.round(p.p*rate)} <small>${cur==="USD"?"":"approx. · "}final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener" data-cat="${p.c}" aria-label="View deal for ${p.n}, from $${p.p} on partner store">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
+:`<div class="empty"><b>No gadgets match that search.</b><br>Try a different word or category.<br><button type="button" id="clearSearch">Show all gadgets</button></div>`;
+const rc=document.getElementById("resultCount");rc.innerHTML="<span>Showing <b>"+list.length+"</b> of "+PRODUCTS.length+" gadgets"+(cat==="All"?"":" in <b>"+cat+"</b>")+"</span>";
+const cs=document.getElementById("clearSearch");if(cs)cs.onclick=()=>{q.value="";cat="All";renderCats();render()};
 grid.querySelectorAll(".card").forEach(el=>io.observe(el));
 grid.querySelectorAll(".tile").forEach(el=>el.onclick=()=>el.classList.toggle("zoom"));
 grid.querySelectorAll(".btn").forEach(el=>el.addEventListener("click",()=>{localStorage.setItem("zeniqo-cat",el.dataset.cat);showRec()}));};
@@ -430,20 +451,24 @@ chatBox.querySelectorAll("button").forEach(b=>b.onclick=()=>document.getElementB
 
 
 const TREND=["3-in-1 Wireless Charger","Electric Spin Scrubber","Sunset Projection Lamp","Bluetooth Controller Ring"];
-document.getElementById("trendGrid").innerHTML=PRODUCTS.filter(p=>TREND.includes(p.n)).map(p=>`<article class="card show"><div class="tile" data-cat="${p.c}" role="button" tabindex="0" aria-label="Zoom visual for ${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c} <span class="badge">Featured</span></div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress).</div></article>`).join("");
+document.getElementById("trendGrid").innerHTML=PRODUCTS.filter(p=>TREND.includes(p.n)).map(p=>`<article class="card show"><div class="tile" data-cat="${p.c}" role="button" tabindex="0" aria-label="Zoom visual for ${p.n}" title="Tap to zoom">${p.i}</div><div class="cat">${p.c} <span class="badge">Featured</span></div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p>${p.d}</p><div class="price">From $${p.p} <small>final price on store</small></div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener" aria-label="View deal for ${p.n}, from $${p.p} on partner store">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress).</div></article>`).join("");
 
 function trackClick(name){try{const k="zeniqo-clicks";const d=JSON.parse(localStorage.getItem(k)||"{}");d[name]=(d[name]||0)+1;localStorage.setItem(k,JSON.stringify(d));}catch(e){}
 if(window.ZENIQO_FB_PIXEL_ID&&window.fbq)fbq("track","ViewContent",{content_name:name});
 if(window.ZENIQO_GA_ID&&window.gtag)gtag("event","view_deal",{product:name});}
 document.addEventListener("click",e=>{const a=e.target.closest("a.btn");if(a){const card=a.closest(".card");const h=card?card.querySelector("h3"):null;trackClick(h?h.textContent:"unknown")}});
 const OFFER=PRODUCTS.find(p=>p.n==="3-in-1 Wireless Charger");
-document.getElementById("offerGrid").innerHTML=`<article class="card show" style="grid-column:1/-1;max-width:520px;margin:auto;width:100%"><div class="tile" data-cat="${OFFER.c}" role="button" tabindex="0" aria-label="Zoom visual for ${OFFER.n}" title="Tap to zoom">${OFFER.i}</div><div class="cat">${OFFER.c} <span class="badge">Campaign</span></div><h3>${OFFER.n}</h3><div class="prob">${OFFER.prob}</div><p>${OFFER.d}</p><div class="price">From $${OFFER.p} <small>final price on store</small></div><a class="btn" href="${OFFER.u}" target="_blank" rel="nofollow sponsored noopener">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`;
+document.getElementById("offerGrid").innerHTML=`<article class="card show" style="grid-column:1/-1;max-width:520px;margin:auto;width:100%"><div class="tile" data-cat="${OFFER.c}" role="button" tabindex="0" aria-label="Zoom visual for ${OFFER.n}" title="Tap to zoom">${OFFER.i}</div><div class="cat">${OFFER.c} <span class="badge">Campaign</span></div><h3>${OFFER.n}</h3><div class="prob">${OFFER.prob}</div><p>${OFFER.d}</p><div class="price">From $${OFFER.p} <small>final price on store</small></div><a class="btn" href="${OFFER.u}" target="_blank" rel="nofollow sponsored noopener" aria-label="View deal for ${OFFER.n}, from $${OFFER.p} on partner store">View Deal</a><div class="note">Purchase happens on the partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`;
 if(new URLSearchParams(location.search).has("stats")){const d=JSON.parse(localStorage.getItem("zeniqo-clicks")||"{}");const rows=Object.entries(d).sort((a,b)=>b[1]-a[1]).map(([n,c])=>n+": "+c+" clicks").join("\n")||"No clicks recorded in this browser yet.";alert("ZENIQO click analytics (this browser)\n\n"+rows);}
 const _q=new URLSearchParams(location.search).get("q");if(_q)q.value=_q;
 q.addEventListener("input",render);renderCats();render();showRec();
 
 document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest(".tile");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();t.classList.toggle("zoom")}});
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#trendGrid .tile,#offerGrid .tile");if(t)t.classList.toggle("zoom")});
+document.getElementById("heroStats").innerHTML="<span><b>"+PRODUCTS.length+"</b> curated picks</span><span><b>"+(cats.length-1)+"</b> categories</span><span>Honest From-prices</span>";
+const chatBtn=document.getElementById("chatBtn");chatBtn.setAttribute("aria-expanded","false");
+chatBtn.addEventListener("click",()=>chatBtn.setAttribute("aria-expanded",chatBox.classList.contains("open")));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&chatBox.classList.contains("open")){chatBox.classList.remove("open");chatBtn.setAttribute("aria-expanded","false");chatBtn.focus()}});
 document.getElementById("searchBtn").onclick=()=>document.getElementById("products").scrollIntoView({behavior:"smooth"});
 </script>
 </body>
