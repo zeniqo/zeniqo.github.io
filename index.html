@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
-<!-- zeniqo-design-2026-12-26-2223 -->
+<!-- zeniqo-design-2026-12-26-2323 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -420,6 +420,14 @@ body.light .cats{background:rgba(255,255,255,.88)}
 @media(max-width:640px){.cats{top:54px;border-radius:14px;padding:10px 8px}}
 @media(prefers-reduced-transparency:reduce){.cats{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0b1226}body.light .cats{background:#fff}}
 @media print{.cats{position:static;box-shadow:none}}
+
+/* 2323 fix: sticky category bar clear of the taller glass header (theme button sets header height) + tile hover lift */
+.cats{top:78px;scroll-padding-inline:12px}
+.chip:focus-visible{outline-offset:-3px}
+@media(max-width:640px){.cats{top:70px}}
+@media(hover:hover){.card:hover .tile:not(.zoom){transform:translateY(-4px) scale(1.015)}}
+@media(prefers-reduced-motion:reduce){.card:hover .tile:not(.zoom){transform:none}}
+@media(max-height:480px) and (orientation:landscape){.cats{top:8px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
