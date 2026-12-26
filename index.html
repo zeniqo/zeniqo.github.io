@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
-<!-- zeniqo-design-2026-12-26-0623 -->
+<!-- zeniqo-design-2026-12-26-0723 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -235,6 +235,16 @@ body.light .float small{color:#c2cdea}
 .chip{flex:none;scroll-snap-align:start}
 .stats span{padding:8px 12px;font-size:12.5px}
 }
+
+/* Scroll progress, hero icon discs + currency honesty 2026-12-26 07:23 */
+#scrollBar{position:fixed;top:0;left:0;height:3px;width:0;z-index:70;background:linear-gradient(90deg,var(--orange),#ff3d8a,var(--violet),var(--blue));border-radius:0 99px 99px 0}
+.float .ic{display:inline-flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.45),rgba(255,255,255,.10) 48%,rgba(255,255,255,.03) 74%);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 2px 10px rgba(255,255,255,.35),inset 0 -16px 26px rgba(0,0,0,.30),0 20px 34px rgba(0,0,0,.38)}
+.float:nth-child(1) .ic{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.5),rgba(45,212,191,.35) 52%,rgba(45,212,191,.08) 78%)}
+.float:nth-child(2) .ic{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.5),rgba(250,204,21,.38) 52%,rgba(255,122,89,.12) 78%)}
+.float:nth-child(3) .ic{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.5),rgba(255,122,89,.42) 52%,rgba(255,61,138,.12) 78%)}
+.float:nth-child(4) .ic{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.5),rgba(139,92,246,.45) 52%,rgba(56,189,248,.12) 78%)}
+#curNote{text-align:center;color:var(--muted);font-size:13px;margin-top:10px;min-height:20px}
+@media(max-width:640px){.float .ic{width:72px;height:72px;font-size:40px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
@@ -290,6 +300,7 @@ if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeou
 <label>Sort <select id="sort" aria-label="Sort products"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></label>
 <label>Currency <select id="cur" aria-label="Currency"><option value="USD">USD $</option><option value="BDT">BDT ৳</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="INR">INR ₹</option></select></label>
 </div>
+<p id="curNote" aria-live="polite"></p>
 <p id="resultCount" role="status" aria-live="polite"></p>
 <p class="sub" id="rec" style="margin-top:14px"></p>
 <div class="grid" id="grid"></div><noscript><p class="sub">Please enable JavaScript to browse the gadget picks. Affiliate links: ZENIQO may earn a commission at no extra cost to you.</p></noscript>
@@ -471,6 +482,13 @@ const chatBtn=document.getElementById("chatBtn");chatBtn.setAttribute("aria-expa
 chatBtn.addEventListener("click",()=>chatBtn.setAttribute("aria-expanded",chatBox.classList.contains("open")));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&chatBox.classList.contains("open")){chatBox.classList.remove("open");chatBtn.setAttribute("aria-expanded","false");chatBtn.focus()}});
 document.getElementById("searchBtn").onclick=()=>document.getElementById("products").scrollIntoView({behavior:"smooth"});
+
+const scrollBar=document.createElement("div");scrollBar.id="scrollBar";scrollBar.setAttribute("aria-hidden","true");document.body.prepend(scrollBar);
+addEventListener("scroll",()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;scrollBar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+"%"},{passive:true});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();document.getElementById("products").scrollIntoView({behavior:"smooth"})}});
+const curSel=document.getElementById("cur"),curNote=document.getElementById("curNote");
+function updCurNote(){curNote.textContent=curSel.value==="USD"?"":"Converted prices are approximate — the partner store charges in its own currency. Final price on the store page."}
+curSel.addEventListener("change",updCurNote);updCurNote();
 </script>
 </body>
 </html>
