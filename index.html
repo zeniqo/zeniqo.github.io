@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
-<!-- zeniqo-design-2026-12-26-2123 -->
+<!-- zeniqo-design-2026-12-26-2223 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -408,6 +408,18 @@ body{background:#fff;color:#111}
 .card p,.note,.sub{color:#333}
 a{text-decoration:underline}
 }
+
+/* 2223 polish: sticky glass category bar + colourful card top accents */
+.cats{position:sticky;top:64px;z-index:15;background:rgba(5,8,22,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:18px;box-shadow:0 18px 38px rgba(0,0,0,.35)}
+body.light .cats{background:rgba(255,255,255,.88)}
+.grid .card{border-top:3px solid var(--blue)}
+.grid .card:nth-child(4n+2){border-top-color:var(--violet)}
+.grid .card:nth-child(4n+3){border-top-color:var(--gold)}
+.grid .card:nth-child(4n){border-top-color:var(--orange)}
+.hero h1{text-wrap:balance}
+@media(max-width:640px){.cats{top:54px;border-radius:14px;padding:10px 8px}}
+@media(prefers-reduced-transparency:reduce){.cats{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0b1226}body.light .cats{background:#fff}}
+@media print{.cats{position:static;box-shadow:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
