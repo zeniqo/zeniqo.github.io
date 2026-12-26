@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
-<!-- zeniqo-design-2026-12-26-1423 -->
+<!-- zeniqo-design-2026-12-26-1523 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -316,6 +316,31 @@ body{background:#fff;color:#111}
 .card,.trust div,.step{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
 .grid{grid-template-columns:1fr 1fr}
 a{color:#111;text-decoration:none}
+}
+
+/* Touch, contrast, transparency + long-name finish 2026-12-26 15:23 */
+html{overscroll-behavior-y:none}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button,select,input,summary,.chip,.tile{touch-action:manipulation}
+.chip{min-height:44px}
+.card h3,.card p,.step h3,.step p{overflow-wrap:anywhere;hyphens:auto}
+.search:focus-within{box-shadow:0 0 0 4px rgba(45,212,191,.28),0 18px 40px rgba(0,0,0,.35)}
+@media(hover:none){
+.card.show:hover,.float:hover,.step:hover,.trust div:hover,.share a:hover,.btn:hover{transform:none}
+}
+@media(pointer:coarse){
+.chip,select,.tools button{min-height:48px}
+summary{min-height:48px}
+}
+@media(prefers-contrast:more){
+:root{--muted:#e6edff;--line:rgba(255,255,255,.45)}
+body.light{--muted:#24314a;--line:rgba(10,20,40,.5)}
+.card,.step,.trust div,.chip,select{border-width:2px}
+}
+@media(prefers-reduced-transparency:reduce){
+.float,.card,header{backdrop-filter:none;-webkit-backdrop-filter:none}
+.card{background:#0b1226}
+body.light .card{background:#ffffff}
 }
 </style>
 <script type="application/ld+json">
