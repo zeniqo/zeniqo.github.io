@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
-<!-- zeniqo-design-2026-12-26-1823 -->
+<!-- zeniqo-design-2026-12-26-1923 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -382,6 +382,13 @@ section:target>h2,div:target>h2{color:var(--coral)}
 section:target,div:target{animation:targetGlow 1.6s ease-out}
 @keyframes targetGlow{0%{box-shadow:inset 0 0 0 2px rgba(255,122,89,.55)}100%{box-shadow:inset 0 0 0 2px rgba(255,122,89,0)}}
 }
+
+/* 1923 polish: keyboard card context, readable wrapping, footer tap targets */
+.card:focus-within{border-color:rgba(45,212,191,.65);box-shadow:0 0 0 3px rgba(45,212,191,.22),0 24px 50px rgba(0,0,0,.38)}
+p,.sub,.note{text-wrap:pretty}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:2px 4px}
+.price small{white-space:nowrap}
+@media(max-width:640px){footer a{min-height:48px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
