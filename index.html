@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
-<!-- zeniqo-design-2026-12-26-0823 -->
+<!-- zeniqo-design-2026-12-26-0923 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -256,6 +256,23 @@ header{backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16p
 .grid .card:nth-child(4n) .tile{background:radial-gradient(240px 150px at 50% 0%,rgba(255,90,60,.34),transparent 72%),linear-gradient(160deg,rgba(255,90,60,.14),rgba(255,255,255,.03))}
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media(max-width:640px){#chatBtn{bottom:calc(12px + env(safe-area-inset-bottom))}#topBtn{bottom:calc(12px + env(safe-area-inset-bottom))}}
+
+/* Compare/FAQ/share glass finish + mobile tools 2026-12-26 09:23 */
+.step,.trust div{position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.step::before,.trust div::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--orange),#ff3d8a,var(--violet))}
+.step:nth-child(3n+2)::before,.trust div:nth-child(2)::before{background:linear-gradient(90deg,var(--blue),#38bdf8,var(--violet))}
+.step:nth-child(3n)::before,.trust div:nth-child(3)::before{background:linear-gradient(90deg,var(--gold),var(--orange),#ff3d8a)}
+.trust div:nth-child(4)::before{background:linear-gradient(90deg,var(--violet),#ff3d8a,var(--blue))}
+@media(hover:hover){.step:hover,.trust div:hover{transform:translateY(-5px);border-color:rgba(45,212,191,.5);box-shadow:0 22px 44px rgba(0,0,0,.42)}}
+.faq details{transition:border-color .25s,box-shadow .25s}
+.faq details[open]{border-color:rgba(255,122,89,.55);box-shadow:0 16px 36px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)}
+.faq summary::marker{color:var(--orange)}
+.share a{background:linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:inset 0 1px 0 rgba(255,255,255,.13)}
+@media(hover:hover){.share a:hover{transform:translateY(-2px)}}
+.share a{transition:transform .2s,border-color .2s,color .2s}
+.search input::placeholder{color:#7a8799}
+@media(max-width:640px){.tools{flex-direction:column;align-items:stretch}.tools label{justify-content:space-between}.tools select{flex:1;min-height:48px}.share a{flex:1 1 42%;text-align:center;justify-content:center;display:inline-flex;align-items:center}}
+@media(prefers-reduced-motion:reduce){.step,.trust div,.share a{transition:none}.step:hover,.trust div:hover,.share a:hover{transform:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
