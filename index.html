@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="ZENIQO — Curated Gadgets & Everyday Tech">
 <meta name="twitter:description" content="Premium gadget picks that solve real problems.">
 <meta name="theme-color" content="#050816">
-<!-- zeniqo-design-2026-12-26-1623 -->
+<!-- zeniqo-design-2026-12-26-1723 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23050816%27/%3E%3Cpath d=%27M14 16h36L26 48h24%27 stroke=%27%23ff5a3c%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050816;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--text:#ffffff;--muted:#c2cdea;--blue:#2dd4bf;--orange:#ff5a3c;--gold:#facc15;--violet:#8b5cf6;--coral:#ff7a59}
@@ -360,6 +360,14 @@ body.light .card{background:#ffffff}
 @media(prefers-reduced-motion:reduce){
 .btn:active,.chip:active{transform:none}
 }
+
+/* 1723 polish: mobile safe-area, faster card rendering, touch hover guard */
+html{-webkit-tap-highlight-color:transparent}
+body{padding-bottom:env(safe-area-inset-bottom)}
+header{padding-top:env(safe-area-inset-top)}
+.card{content-visibility:auto;contain-intrinsic-size:auto 430px}
+@media(hover:none){.card:hover,.float:hover{transform:none}}
+@media(max-width:640px){.btn{min-height:48px;display:flex;align-items:center;justify-content:center}.chip{min-height:44px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
