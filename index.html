@@ -537,7 +537,8 @@ body:not(.scrolled) #chatBtn{opacity:0;pointer-events:none;transform:translateY(
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 .card p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.adlabel{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:10px 0 6px}.tile.has-photo{padding:0;overflow:hidden}.tile.has-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.adlabel{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;display:inline-block}.hero-strip{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.hero-strip a{flex:1 1 140px;max-width:220px;text-decoration:none;color:inherit;background:var(--card,#fff1);border:1px solid var(--line);border-radius:14px;overflow:hidden}.hero-strip img{width:100%;height:120px;object-fit:cover;display:block}.hero-strip span{display:block;font-size:13px;padding:8px 10px 0}.hero-strip b{display:block;padding:2px 10px 10px}.card p.desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card.expanded p.desc{-webkit-line-clamp:unset;overflow:visible}.more{background:none;border:0;color:var(--blue,#36c);cursor:pointer;padding:4px 0;font-size:13px;font-weight:600}.card p,.price,.prob{overflow-wrap:anywhere;word-break:break-word}.price{flex-wrap:wrap}</style>
+.adlabel{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;display:inline-block}.hero-strip{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.hero-strip a{flex:1 1 140px;max-width:220px;text-decoration:none;color:inherit;background:var(--card,#fff1);border:1px solid var(--line);border-radius:14px;overflow:hidden}.hero-strip img{width:100%;height:120px;object-fit:cover;display:block}.hero-strip span{display:block;font-size:13px;padding:8px 10px 0}.hero-strip b{display:block;padding:2px 10px 10px}.card p.desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card.expanded p.desc{-webkit-line-clamp:unset;overflow:visible}.more{background:none;border:0;color:var(--blue,#36c);cursor:pointer;padding:4px 0;font-size:13px;font-weight:600}.card p,.price,.prob{overflow-wrap:anywhere;word-break:break-word}.price{flex-wrap:wrap}/* fix4 honest limits clamp */ .card p.desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} .card.expanded p.desc{-webkit-line-clamp:unset;overflow:visible} .hero-sub{max-width:34ch}
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
 </script>
@@ -563,7 +564,7 @@ if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeou
 <div>
 <div class="kicker">Curated Gadgets &amp; Everyday Tech</div>
 <h1>Gadgets that fix<br><span>everyday annoyances.</span></h1>
-<p>72 hand-picked problem-solvers for home, kitchen and desk — picks from $3.75.</p>
+<p class="hero-sub">73 problem-solving gadgets — picks from $3.75.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn" style="padding:14px 26px" href="#products">Explore Trending Deals</a><a class="btn" style="padding:14px 26px;background:transparent;border:1.5px solid var(--line)" href="#how">How it works</a></div>
 <p style="font-size:13px;color:var(--muted);margin-top:14px">Affiliate links: ZENIQO may earn a commission at no extra cost to you. Final price on the partner store.</p>
 <div class="hero-strip" aria-label="Featured picks"><a href="#products"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Se233183b2df04107919185bbb6598179o.jpg" alt="Electric Vegetable Chopper" loading="lazy" width="220" height="165"><span>Electric Vegetable Chopper</span><b>From $22</b></a><a href="#products"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S590f2626b33d41e2b46d28786e053689W.jpg" alt="KAWA MINI 3 Voice Control Dash Cam" loading="lazy" width="220" height="165"><span>KAWA MINI 3 Voice Control Dash Cam</span><b>From $40.09</b></a><a href="#products"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S3c6835cc323b4eb3be7baef39b1ba2408.jpg" alt="DENOKIN Portable Electric Espresso Maker" loading="lazy" width="220" height="165"><span>DENOKIN Portable Electric Espresso Maker</span><b>From $40.99</b></a></div><div class="stats" id="heroStats" aria-label="Shop highlights"></div>
@@ -597,9 +598,15 @@ if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeou
 </div>
 </section>
 
+<section class="wrap" id="offer">
+<h2>Best Picks</h2>
+<p class="sub">Our current best pick — one problem, one gadget, honest From-price.</p>
+<div class="grid" id="offerGrid"></div>
+</section>
+
 <main class="wrap" id="products">
 <h2>Trending Deals</h2>
-<p class="sub">Real product photos, honest From-prices. View Deal opens the partner store, where you buy safely.</p>
+<p class="sub">Real product photos, honest From-prices. View Deal opens the partner store, where you buy safely. Shipping shown at partner checkout.</p>
 <div class="cats" id="cats"></div>
 <div class="tools">
 <label>Sort <select id="sort" aria-label="Sort products"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></label>
@@ -608,14 +615,9 @@ if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeou
 <p id="curNote" aria-live="polite"></p>
 <p id="resultCount" role="status" aria-live="polite"></p>
 <p class="sub" id="rec" style="margin-top:14px"></p>
-<div class="grid" id="grid"></div><noscript><p class="sub">Please enable JavaScript to browse the gadget picks. Affiliate links: ZENIQO may earn a commission at no extra cost to you.</p></noscript>
+<div class="grid" id="grid"></div><p class="sub" style="text-align:center;margin-top:18px">Buttons open AliExpress partner store; final price/shipping at checkout.</p><noscript><p class="sub">Please enable JavaScript to browse the gadget picks. Affiliate links: ZENIQO may earn a commission at no extra cost to you.</p></noscript>
 </main>
 
-<section class="wrap" id="offer">
-<h2>Best Picks</h2>
-<p class="sub">Our current best pick — one problem, one gadget, honest From-price.</p>
-<div class="grid" id="offerGrid"></div>
-</section>
 <section class="wrap" id="trending">
 <h2>More Trending Gear</h2>
 <p class="sub">More hand-picked gear worth a look. Prices are From-prices; final price on store.</p>
@@ -680,30 +682,42 @@ if(window.ZENIQO_FB_PIXEL_ID){(window.requestIdleCallback||function(f){setTimeou
 <a class="btn ghost" href="https://www.pinterest.com/zeniqogadgets/" target="_blank" rel="noopener">Pinterest</a>
 </p>
 </section>
+<section class="wrap" id="privacy">
+<h2>Privacy</h2>
+<p class="sub">ZENIQO is an affiliate site run by Sajib Hossain. We do not sell products directly, take payment, or collect your payment details. When you click a View Deal button, you leave ZENIQO and continue on the partner store (AliExpress), where its privacy policy applies to your account, payment and delivery information. Please read the partner store privacy policy before you buy. Questions about ZENIQO can be sent through our Facebook Page or Instagram linked below.</p>
+</section>
+<section class="wrap" id="terms">
+<h2>Terms</h2>
+<p class="sub">Prices on ZENIQO are honest From-prices checked when each pick was listed. The partner store sets the final price, shipping cost, taxes, stock and delivery estimate, so always confirm the selected variant and total at checkout before paying. Links on this site are affiliate links: if you buy through them, ZENIQO may earn a commission at no extra cost to you. Product descriptions and honest limits are summaries to help you compare; the partner store listing is the final source for specifications and availability.</p>
+</section>
+<section class="wrap" id="returns">
+<h2>Returns &amp; Refunds</h2>
+<p class="sub">Purchases, shipping, returns and refunds are handled by the partner store (AliExpress) under its buyer protection and returns terms, shown on each product page before you pay. If an item arrives damaged, wrong, or not as described, open a dispute or return request on the partner store within its stated window and keep your order details and photos. ZENIQO cannot process refunds because payment is never made to ZENIQO.</p>
+</section>
 <footer>
 <div class="logo">ZENI<span>QO</span></div>
 <p>Curated Gadgets &amp; Everyday Tech · zeniqo.dpdns.org</p>
 <p style="max-width:720px;margin:12px auto"><b>Affiliate disclosure:</b> Links on this site are affiliate links. If you buy through them, ZENIQO may earn a small commission at no extra cost to you. Purchases, payment, shipping and returns are handled by the partner store under its terms.</p>
-<p><a href="#faq">FAQ</a> · <a href="#about">About</a> · <a href="#products">Categories</a></p>
+<p><a href="#faq">FAQ</a> · <a href="#about">About</a> · <a href="#products">Categories</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#returns">Returns</a></p>
 <p style="max-width:720px;margin:12px auto"><b>Who runs ZENIQO:</b> ZENIQO is run by Sajib Hossain. Questions? Message us on <a href="https://www.facebook.com/profile.php?id=61597672521544" target="_blank" rel="noopener">Facebook</a> or <a href="https://www.instagram.com/zeniqo.gadgets" target="_blank" rel="noopener">Instagram</a>.</p>
-<p style="max-width:720px;margin:12px auto"><b>Privacy, terms &amp; returns:</b> ZENIQO is an affiliate site — we do not sell products, take payment, or collect your payment details. Checkout, shipping, returns and refunds happen on the partner store (AliExpress) under its privacy policy and terms, shown on each product page before you pay. Prices here are honest From-prices checked when listed; the partner store sets the final price, so always confirm it at checkout.</p>
+<p style="max-width:720px;margin:12px auto"><b>Privacy, terms &amp; returns:</b> ZENIQO is an affiliate site — checkout, shipping, returns and refunds happen on the partner store (AliExpress). Read our <a href="#privacy">Privacy</a>, <a href="#terms">Terms</a> and <a href="#returns">Returns</a> sections above.</p>
 <p>Prices are indicative “From” prices; final price is on the partner store page.</p>
 </footer>
 
 <script>
 const PRODUCTS=window.PRODUCTS=[
-{n:"Bluetooth Controller Ring",c:"Tech",i:"💍",p:7.55,prob:"Tired of holding your phone for hours?",d:"Scroll, swipe and control videos hands-free from your finger.",v:"Black · free shipping",u:"https://s.click.aliexpress.com/e/_c4UwwA6M",img:"https://ae-pic-a1.aliexpress-media.com/kf/Sa838407bd005491688b6177a1a6a6930y.jpg"},
-{n:"3-in-1 Wireless Charger",c:"Tech",i:"🔋",p:19.05,prob:"Cables everywhere at night?",d:"Phone, watch and earbuds charge together on one tidy stand.",v:"Blue · free shipping",u:"https://s.click.aliexpress.com/e/_c3ly3JmC",img:"https://ae-pic-a1.aliexpress-media.com/kf/S7fa7ba038251492dac4523518d0e4ca7a.png"},
-{n:"Electric Spin Scrubber",c:"Home",i:"🧽",p:19.54,prob:"Bathroom scrubbing hurts your back?",d:"A rotating power brush does the hard cleaning for you.",v:"Color A · free shipping",u:"https://s.click.aliexpress.com/e/_c44ygTlO",img:"https://ae-pic-a1.aliexpress-media.com/kf/S69fbcf9de4014339bb367cc582aefccep.jpg"},
-{n:"Sunset Projection Lamp",c:"Home",i:"🌇",p:7.75,prob:"Room feels cold and dull?",d:"Warm sunset glow for calm evenings, photos and videos.",v:"Sunset Red · free shipping over $29",u:"https://s.click.aliexpress.com/e/_c4rIHGI4",img:"https://ae-pic-a1.aliexpress-media.com/kf/Seba8648685834cae80f9811775be15b4F.jpg"},
-{n:"Magnetic Phone Holder",c:"Tech",i:"🧲",p:4.45,prob:"Phone sliding around in the car?",d:"Strong magnetic grip — snap on, drive safe, eyes on road.",v:"Black · MagSafe-compatible · free shipping",u:"https://s.click.aliexpress.com/e/_c3vD7Q64",img:"https://ae-pic-a1.aliexpress-media.com/kf/S9916af3f90fd453d823754b11ad02cebb.jpg"},
-{n:"LED Strip Lights",c:"Home",i:"💡",p:10.25,prob:"One boring white light for everything?",d:"Colour-changing strips set the mood for work, film or sleep.",v:"65.6FT · USB Type-C · free shipping over $29",u:"https://s.click.aliexpress.com/e/_c3ZW5H04",img:"https://ae-pic-a1.aliexpress-media.com/kf/S5a6616de242645a5a271c87e9a042957d.jpg"},
-{n:"Portable Blender",c:"Kitchen",i:"🥤",p:17.19,prob:"No time for a healthy breakfast?",d:"USB-rechargeable blender for fresh juice anywhere in seconds.",v:"500ML/1300ML · free shipping",u:"https://s.click.aliexpress.com/e/_c320QWqc",img:"https://ae-pic-a1.aliexpress-media.com/kf/Sf778d20629764085b085a66e12369379d.jpg"},
-{n:"Fitbit Edge Smart Watch Band",c:"Wearables",i:"⌚",p:3.75,prob:"Old band looking worn out?",d:"A fresh comfortable band makes your watch feel new again.",v:"Fog · free shipping",u:"https://s.click.aliexpress.com/e/_c3sxkiv6",img:"https://ae-pic-a1.aliexpress-media.com/kf/S66483a39f72740aaab118fa3fe19e1fbD.jpg"},
-{n:"AirPods Pro/Pro 2 Protective Case",c:"Audio",i:"🎧",p:6.95,prob:"Afraid of dropping your earbuds?",d:"Shock-proof shell keeps them safe in pocket or bag.",v:"AirPods Pro/Pro 2 · free shipping",u:"https://s.click.aliexpress.com/e/_c3NL5x6o",img:"https://ae-pic-a1.aliexpress-media.com/kf/S0fed47d0503d42c1879ab46b8b542353W.jpg"},
-{n:"Cable Organizer",c:"Tech",i:"🔌",p:10.07,prob:"Desk buried under tangled cables?",d:"Keep every cable in its place, at home and in your bag.",v:"1PCS XL · free shipping",u:"https://s.click.aliexpress.com/e/_c4WlLzZI",img:"https://ae-pic-a1.aliexpress-media.com/kf/Se3249cc148c84323859e708dfda529b6D.jpg"},
+{n:"Bluetooth Controller Ring",c:"Tech",i:"💍",p:7.55,prob:"Tired of holding your phone for hours?",d:"Scroll, swipe and control videos hands-free from your finger.",v:"Black",u:"https://s.click.aliexpress.com/e/_c4UwwA6M",img:"https://ae-pic-a1.aliexpress-media.com/kf/Sa838407bd005491688b6177a1a6a6930y.jpg"},
+{n:"3-in-1 Wireless Charger",c:"Tech",i:"🔋",p:19.05,prob:"Cables everywhere at night?",d:"Phone, watch and earbuds charge together on one tidy stand.",v:"Blue",u:"https://s.click.aliexpress.com/e/_c3ly3JmC",img:"https://ae-pic-a1.aliexpress-media.com/kf/S7fa7ba038251492dac4523518d0e4ca7a.png"},
+{n:"Electric Spin Scrubber",c:"Home",i:"🧽",p:19.54,prob:"Bathroom scrubbing hurts your back?",d:"A rotating power brush does the hard cleaning for you.",v:"Color A",u:"https://s.click.aliexpress.com/e/_c44ygTlO",img:"https://ae-pic-a1.aliexpress-media.com/kf/S69fbcf9de4014339bb367cc582aefccep.jpg"},
+{n:"Sunset Projection Lamp",c:"Home",i:"🌇",p:7.75,prob:"Room feels cold and dull?",d:"Warm sunset glow for calm evenings, photos and videos.",v:"Sunset Red",u:"https://s.click.aliexpress.com/e/_c4rIHGI4",img:"https://ae-pic-a1.aliexpress-media.com/kf/Seba8648685834cae80f9811775be15b4F.jpg"},
+{n:"Magnetic Phone Holder",c:"Tech",i:"🧲",p:4.45,prob:"Phone sliding around in the car?",d:"Strong magnetic grip — snap on, drive safe, eyes on road.",v:"Black · MagSafe-compatible",u:"https://s.click.aliexpress.com/e/_c3vD7Q64",img:"https://ae-pic-a1.aliexpress-media.com/kf/S9916af3f90fd453d823754b11ad02cebb.jpg"},
+{n:"LED Strip Lights",c:"Home",i:"💡",p:10.25,prob:"One boring white light for everything?",d:"Colour-changing strips set the mood for work, film or sleep.",v:"65.6FT · USB Type-C",u:"https://s.click.aliexpress.com/e/_c3ZW5H04",img:"https://ae-pic-a1.aliexpress-media.com/kf/S5a6616de242645a5a271c87e9a042957d.jpg"},
+{n:"Portable Blender",c:"Kitchen",i:"🥤",p:17.19,prob:"No time for a healthy breakfast?",d:"USB-rechargeable blender for fresh juice anywhere in seconds.",v:"500ML/1300ML",u:"https://s.click.aliexpress.com/e/_c320QWqc",img:"https://ae-pic-a1.aliexpress-media.com/kf/Sf778d20629764085b085a66e12369379d.jpg"},
+{n:"Fitbit Edge Smart Watch Band",c:"Wearables",i:"⌚",p:3.75,prob:"Old band looking worn out?",d:"A fresh comfortable band makes your watch feel new again.",v:"Fog",u:"https://s.click.aliexpress.com/e/_c3sxkiv6",img:"https://ae-pic-a1.aliexpress-media.com/kf/S66483a39f72740aaab118fa3fe19e1fbD.jpg"},
+{n:"AirPods Pro/Pro 2 Protective Case",c:"Audio",i:"🎧",p:6.95,prob:"Afraid of dropping your earbuds?",d:"Shock-proof shell keeps them safe in pocket or bag.",v:"AirPods Pro/Pro 2",u:"https://s.click.aliexpress.com/e/_c3NL5x6o",img:"https://ae-pic-a1.aliexpress-media.com/kf/S0fed47d0503d42c1879ab46b8b542353W.jpg"},
+{n:"Cable Organizer",c:"Tech",i:"🔌",p:10.07,prob:"Desk buried under tangled cables?",d:"Keep every cable in its place, at home and in your bag.",v:"1PCS XL",u:"https://s.click.aliexpress.com/e/_c4WlLzZI",img:"https://ae-pic-a1.aliexpress-media.com/kf/Se3249cc148c84323859e708dfda529b6D.jpg"},
 {n:"Foldable Magnetic Phone Stand",c:"Tech",i:"📱",p:5.55,v:"Grey Plastic variant",prob:"Phone flat on the desk for every call?",d:"A foldable magnetic desk holder that props your phone up for calls and watching. • Foldable, portable desk holder for phone and tablet use per listing • Magnetic holder design, also described as an adjustable selfie stick tripod per listing • Bracket fastening type per listing specifications. Honest limits: the $5.55 price is the Grey Plastic variant — not metal, despite aluminium wording in the listing title (the Grey Metal variant costs more) — adjustable length is listed as No, and magnetic use depends on your phone or case being magnetic-compatible; a magnetic plate/ring is not stated as included. Check variant, stock, tax and shipping to your country on the store page before ordering.",u:"https://s.click.aliexpress.com/e/_c4CiJPii",img:"https://ae-pic-a1.aliexpress-media.com/kf/Sc40794c39bd54c9baee64d1d0d700789x.jpg"},
-{n:"Mini USB Humidifier",c:"Home",i:"💧",p:11.49,prob:"Dry air, dry skin, poor sleep?",d:"Quiet cool mist for your desk or bedside, USB powered.",v:"White · USB Type-C · free shipping over $29",u:"https://s.click.aliexpress.com/e/_c4Vmx4bm",img:"https://ae-pic-a1.aliexpress-media.com/kf/S4eafc3aa86cb4db3b3c9a58701521ed0a.png"},
+{n:"Mini USB Humidifier",c:"Home",i:"💧",p:11.49,prob:"Dry air, dry skin, poor sleep?",d:"Quiet cool mist for your desk or bedside, USB powered.",v:"White · USB Type-C",u:"https://s.click.aliexpress.com/e/_c4Vmx4bm",img:"https://ae-pic-a1.aliexpress-media.com/kf/S4eafc3aa86cb4db3b3c9a58701521ed0a.png"},
 {n:"Astronaut Galaxy Projector",c:"Home",i:"🚀",p:21.61,v:"Hold Stars White / USB Plug",isNew:true,prob:"Ceiling plain and boring at night?",d:"Projects a galaxy of stars across your room for sleep or film nights. • Astronaut figure holding a star, USB plug variant per listing • Stars projector lamp for bedroom or kids room per listing • Space decor and gift style design per listing. The $21.61 From price is the Hold Stars White / USB Plug variant before any new-shopper welcome deal — new shoppers may see a lower welcome price, and other variants cost more. Check variant, stock and shipping to your country on the store page before ordering.",u:"https://s.click.aliexpress.com/e/_c3YYMF3M",img:"https://ae-pic-a1.aliexpress-media.com/kf/Sfc49b7f0732b4e6885ffa4655838b920g.jpg"},
 {n:"Mini Bluetooth Label Printer",c:"Tech",i:"🏷️",p:13,isNew:true,prob:"Boxes and jars all look the same?",d:"Print labels from your phone in seconds — no ink needed.",img:"https://ae-pic-a1.aliexpress-media.com/kf/Sbcbada33cd3040a8851ca83f0684a04dz.png",u:"https://s.click.aliexpress.com/e/_c3Umqh2i"},
 {n:"Magnetic Power Bank 10000mAh",c:"Tech",i:"🧲",p:22,isNew:true,prob:"Battery dies when you are out?",d:"Snaps magnetically to your phone and charges without cables.",img:"https://ae-pic-a1.aliexpress-media.com/kf/Sff99e8d2de494e0f9e042eedd2e68a20S.jpg",u:"https://s.click.aliexpress.com/e/_c3fgrsWe"},
