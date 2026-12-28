@@ -582,7 +582,24 @@ body.light #resultCount b{color:#1c2430}
  .card{scroll-margin-top:190px}
 }
 </style>
-<script type="application/ld+json">
+<style>/* rating-fix3 Buffy 8.5 */
+body.light .hero{color:#ffffff}
+body.light .hero h1{color:#ffffff}
+body.light .hero p{color:#dbe6f7}
+body.light .hero .kicker{color:#ffb37a}
+body.light .float{background:linear-gradient(165deg,#ffffff,#eef4ff)}
+body.light .float b,body.light .float.photo b{color:#101828}
+body.light .float small,body.light .float.photo small{color:#43536b}
+.card{scroll-margin-top:220px}
+section[id],div[id],main[id]{scroll-margin-top:220px}
+@media(max-width:640px){
+ body{padding-bottom:170px}
+ footer{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
+ .card{scroll-margin-top:260px}
+ section[id],div[id],main[id]{scroll-margin-top:260px}
+ .grid{padding-bottom:90px}
+}
+</style><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ZENIQO","url":"https://zeniqo.dpdns.org/","description":"Curated gadgets that solve everyday problems.","potentialAction":{"@type":"SearchAction","target":"https://zeniqo.dpdns.org/?q={search_term_string}","query-input":"required name=search_term_string"}}
 </script>
 <script>
@@ -841,7 +858,7 @@ grid.querySelectorAll(".tile").forEach(el=>el.onclick=()=>el.classList.toggle("z
 
 const RATES={USD:["$",1],BDT:["৳",122],EUR:["€",0.92],GBP:["£",0.79],INR:["₹",86]};
 let cur="USD",sortMode="feat",limit=24;
-window.fmtPrice=function(p){const sym=RATES[cur][0],rate=RATES[cur][1];return "From "+sym+(cur==="USD"?p.toFixed(2):Math.round(p*rate).toLocaleString("en-US"))};
+window.fmtPrice=function(p){const sym=RATES[cur][0],rate=RATES[cur][1];return "From "+sym+((cur==="USD"||cur==="EUR"||cur==="GBP")?(p*rate).toFixed(2):Math.round(p*rate).toLocaleString("en-US"))};
 const _render=render;
 render=function(){const s=q.value.trim().toLowerCase();
 let list=PRODUCTS.filter(p=>(cat==="All"||p.c===cat)&&(!s||(p.n+" "+p.d+" "+p.c).toLowerCase().includes(s)));
@@ -851,7 +868,7 @@ if(sortMode==="name")list=[...list].sort((a,b)=>a.n.localeCompare(b.n));
 const total=list.length;const shown=list.slice(0,limit);
 grid.innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="tile has-photo" data-cat="${p.c}"><img src="${p.img}" alt="${p.n}" loading="lazy" width="440" height="330"></div><div class="cat">${p.c}${p.isNew?' <span class="badge">New arrival</span>':''}</div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p class="desc">${p.d}</p><button type="button" class="more" aria-expanded="false">Read full details &amp; limits</button><div class="price">${fmtPrice(p.p)} <small>${p.v?p.v+" · ":""}${cur==="USD"?"":"approx. · "}final price on store</small></div><div class="adlabel">Ad · affiliate link</div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener" data-cat="${p.c}" aria-label="View deal for ${p.n}, From $${p.p.toFixed(2)} on partner store">View Deal</a><div class="note">Ships from partner store (AliExpress) — secure checkout &amp; buyer protection there.</div></article>`).join("")
 :`<div class="empty"><b>No gadgets match that search.</b><br>Try a different word or category.<br><button type="button" id="clearSearch">Show all gadgets</button></div>`;
-const rc=document.getElementById("resultCount");rc.innerHTML="<span>Showing <b>"+shown.length+"</b> of "+total+" gadgets"+(cat==="All"?"":" in <b>"+cat+"</b>")+"</span>";
+const rc=document.getElementById("resultCount");rc.innerHTML="<span>Showing <b>"+shown.length+"</b> of "+PRODUCTS.length+" gadgets"+(total!==PRODUCTS.length?" ("+total+" match)":"")+(cat==="All"?"":" in <b>"+cat+"</b>")+"</span>";
 const lm=document.getElementById("loadMore");if(lm){lm.style.display=total>shown.length?"inline-flex":"none";lm.textContent="Load more gadgets ("+(total-shown.length)+" more)";}
 const cs=document.getElementById("clearSearch");if(cs)cs.onclick=()=>{q.value="";cat="All";limit=24;renderCats();render()};
 grid.querySelectorAll(".card").forEach(el=>{io.observe(el);const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add("show")});
@@ -921,5 +938,34 @@ apply(document);
 </script>
 <nav class="shopbar" aria-label="Quick shop"><div><b>ZENIQO</b><small>Curated picks · clear From-prices</small></div><a href="#products">Shop deals</a></nav>
 <script>addEventListener("scroll",function(){document.body.classList.toggle("scrolled",scrollY>420)},{passive:true});</script>
-<script>(function(){var names=[["3-in-1 Wireless Charger","tidy nightstand"],["Electric Spin Scrubber","easier bathroom cleaning"],["Magnetic Power Bank 10000mAh","battery on the go"]];var el=document.getElementById("compareSteps");if(el&&window.PRODUCTS){el.innerHTML=names.map(function(x){var p=PRODUCTS.find(function(q){return q.n===x[0]});return p?'<div class="step"><h3>'+p.n+'</h3><p>Best for: '+x[1]+'<br>'+(window.fmtPrice?fmtPrice(p.p):'From $'+p.p.toFixed(2))+(p.v?' · '+p.v:'')+' · '+p.c+'</p></div>':''}).join("")}document.addEventListener("click",function(e){var b=e.target.closest(".more");if(!b)return;var c=b.closest(".card");var open=c.classList.toggle("expanded");b.textContent=open?"Show less":"Read full details & limits";b.setAttribute("aria-expanded",open)})})();</script></body>
+<script>(function(){var names=[["3-in-1 Wireless Charger","tidy nightstand"],["Electric Spin Scrubber","easier bathroom cleaning"],["Magnetic Power Bank 10000mAh","battery on the go"]];var el=document.getElementById("compareSteps");if(el&&window.PRODUCTS){el.innerHTML=names.map(function(x){var p=PRODUCTS.find(function(q){return q.n===x[0]});return p?'<div class="step"><h3>'+p.n+'</h3><p>Best for: '+x[1]+'<br>'+(window.fmtPrice?fmtPrice(p.p):'From $'+p.p.toFixed(2))+(p.v?' · '+p.v:'')+' · '+p.c+'</p></div>':''}).join("")}document.addEventListener("click",function(e){var b=e.target.closest(".more");if(!b)return;var c=b.closest(".card");var open=c.classList.toggle("expanded");b.textContent=open?"Show less":"Read full details & limits";b.setAttribute("aria-expanded",open)})})();</script><script>
+(function(){
+ var origText=new WeakMap(),origAttr=new WeakMap();
+ function conv(str){return str.replace(/From \$(\d+(?:\.\d{1,2})?)/g,function(m,n){return window.fmtPrice?fmtPrice(parseFloat(n)):m})}
+ function walk(){
+  var sel=document.getElementById('cur'); if(!sel)return;
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var t=n.parentElement&&n.parentElement.tagName;
+   if(t==='SCRIPT'||t==='STYLE'||t==='SELECT'||t==='OPTION'||t==='TEXTAREA')return NodeFilter.FILTER_REJECT;
+   return NodeFilter.FILTER_ACCEPT}});
+  var nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+   if(!origText.has(n)){if(!/From \$/.test(n.nodeValue))return;origText.set(n,n.nodeValue)}
+   n.nodeValue=conv(origText.get(n));
+  });
+  document.querySelectorAll('[aria-label]').forEach(function(el){
+   var a=el.getAttribute('aria-label');
+   if(!origAttr.has(el)){if(!/From \$/.test(a))return;origAttr.set(el,a)}
+   el.setAttribute('aria-label',conv(origAttr.get(el)));
+  });
+ }
+ var sel=document.getElementById('cur');
+ if(sel){sel.addEventListener('change',function(){setTimeout(walk,0)});}
+ // re-convert after any re-render (search/filter/load more) while non-USD
+ var grid=document.getElementById('grid');
+ if(grid&&window.MutationObserver){new MutationObserver(function(){if(sel&&sel.value!=='USD')walk()}).observe(grid,{childList:true});}
+ window.convertAllPrices=walk;
+})();
+</script>
+</body>
 </html>
