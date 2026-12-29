@@ -1214,8 +1214,8 @@ body.pd-open,html:has(body.pd-open){overflow:hidden}
   var parts=raw.split('•').map(function(x){return x.trim()}).filter(Boolean);
   var points=parts.slice(1,4);
   document.getElementById('pdPoints').innerHTML=(points.length?points:['Check variant, shipping and stock on the store page before ordering.']).map(function(x){return '<li>'+priceText(x.replace(/\.$/,''))+'</li>'}).join('');
-  var lead=((parts[0]||'').match(/[^.!?]+[.!?]+/g)||[parts[0]||'']).slice(0,2).join(' ').trim();
-  var limits=(raw.match(/[^.!?]+[.!?]+/g)||[]).filter(function(x){return /check|welcome|shipping|sold out|variant|stock/i.test(x)}).slice(-2).join(' ');
+  var lead=((parts[0]||'').match(/(?:[^.!?]|\.(?=\d))+[.!?]+/g)||[parts[0]||'']).slice(0,2).join(' ').trim();
+  var limits=(raw.match(/(?:[^.!?]|\.(?=\d))+[.!?]+/g)||[]).filter(function(x){return /check|welcome|shipping|sold out|variant|stock/i.test(x)}).slice(-2).join(' ');
   document.getElementById('pdDesc').innerHTML=priceText(lead)+(limits&&lead.indexOf(limits.slice(0,24))<0?'<br><br><small>'+priceText(limits)+'</small>':'');
   document.getElementById('pdStock').className='pd-stock'+(soldOut?' on':'');
   var deal=document.getElementById('pdDeal');deal.href=p.u;
