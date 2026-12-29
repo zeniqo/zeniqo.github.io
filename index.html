@@ -833,9 +833,9 @@ h1,h2,h3{text-wrap:balance}
 </main>
 
 <section class="wrap" id="trending">
-<h2>More Trending Gear</h2>
-<p class="sub">More hand-picked gear worth a look. Prices are From-prices; final price on store.</p>
-<div class="grid" id="trendGrid"></div>
+<h2>Shop by Category</h2>
+<p class="sub">Jump straight to the gadgets you need. Every pick shows a clear From-price; final price on the partner store.</p>
+<div class="cat-tiles" id="trendGrid"></div>
 </section>
 <section class="wrap" id="compare"><h2>Compare Before You Buy</h2><p class="sub">A quick look at three popular picks. Final specs and price are on the partner store page.</p><div class="steps" id="compareSteps"><div class="step"><h3>3-in-1 Wireless Charger</h3><p>Best for: tidy nightstand<br>From $19.05 · Blue · Tech</p></div><div class="step"><h3>Electric Spin Scrubber</h3><p>Best for: easier bathroom cleaning<br>From $18.56 · 9-in-1 Model A · Home</p></div><div class="step"><h3>Magnetic Power Bank</h3><p>Best for: battery on the go<br>From $25.39 · Tech</p></div></div></section>
 <section class="wrap" id="newsletter"><h2>Stay in the Loop</h2><p class="sub">Follow ZENIQO on social media for daily gadget picks. No spam.</p><div class="share"><a href="https://www.facebook.com/profile.php?id=61597672521544" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/zeniqo.gadgets" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@dddd65977" target="_blank" rel="noopener">TikTok @dddd65977</a></div></section>
@@ -1046,8 +1046,9 @@ document.getElementById("chatBtn").onclick=()=>chatBox.classList.toggle("open");
 chatBox.querySelectorAll("button").forEach(b=>b.onclick=()=>document.getElementById("chatText").textContent=b.dataset.a);
 
 
-const TREND=["3-in-1 Wireless Charger","Electric Spin Scrubber","Sunset Projection Lamp","Bluetooth Controller Ring"];
-function renderTrend(){document.getElementById("trendGrid").innerHTML=PRODUCTS.filter(p=>TREND.includes(p.n)).map(p=>`<article class="card show"><div class="tile has-photo" data-cat="${p.c}"><img src="${p.img}" alt="${p.n}" loading="lazy" decoding="async" width="440" height="330"></div><div class="cat">${p.c} <span class="badge">Featured</span></div><h3>${p.n}</h3><div class="prob">${p.prob}</div><p class="desc">${p.d}</p><button type="button" class="more" aria-expanded="false">Read full details &amp; limits</button><div class="price">${fmtPrice(p.p)} <small>${p.v?p.v+" · ":""}${cur==="USD"?"":"approx. · "}final price on store</small></div><div class="adlabel">Ad · affiliate link</div><a class="btn" href="${p.u}" target="_blank" rel="nofollow sponsored noopener" aria-label="View deal for ${p.n}, From $${p.p.toFixed(2)} on partner store">View Deal</a><div class="note">Ships from partner store (AliExpress).</div></article>`).join("");}renderTrend();
+const CAT_ICONS={Home:"\u{1F3E0}",Tech:"\u{1F4BB}",Kitchen:"\u{1F373}",Beauty:"\u2728",Car:"\u{1F697}",Audio:"\u{1F3A7}",Wearables:"\u231A"};
+function renderTrend(){const counts={};PRODUCTS.forEach(p=>counts[p.c]=(counts[p.c]||0)+1);document.getElementById("trendGrid").innerHTML=cats.filter(c=>c!=="All").map(c=>`<button type="button" class="cat-tile" data-cat="${c}" aria-label="Shop ${c} gadgets, ${counts[c]} picks"><span class="ci" aria-hidden="true">${CAT_ICONS[c]||"\u{1F6CD}\uFE0F"}</span><b>${c}</b><small>${counts[c]} picks</small></button>`).join("");}renderTrend();
+document.getElementById("trendGrid").addEventListener("click",e=>{const b=e.target.closest(".cat-tile");if(!b)return;cat=b.dataset.cat;limit=24;renderCats();render();document.getElementById("products").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 
 function trackClick(name){try{const k="zeniqo-clicks";const d=JSON.parse(localStorage.getItem(k)||"{}");d[name]=(d[name]||0)+1;localStorage.setItem(k,JSON.stringify(d));}catch(e){}
 if(window.ZENIQO_FB_PIXEL_ID&&window.fbq)fbq("track","ViewContent",{content_name:name});
@@ -1063,11 +1064,11 @@ document.getElementById("heroStats").innerHTML="<span>Clear From-prices</span><s
 const chatBtn=document.getElementById("chatBtn");chatBtn.setAttribute("aria-expanded","false");
 chatBtn.addEventListener("click",()=>chatBtn.setAttribute("aria-expanded",chatBox.classList.contains("open")));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&chatBox.classList.contains("open")&&!(document.getElementById("productDetail")||{}).open){chatBox.classList.remove("open");chatBtn.setAttribute("aria-expanded","false");chatBtn.focus()}});
-document.getElementById("searchBtn").onclick=()=>document.getElementById("products").scrollIntoView({behavior:"smooth"});
+document.getElementById("searchBtn").onclick=()=>document.getElementById("products").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 
 const scrollBar=document.createElement("div");scrollBar.id="scrollBar";scrollBar.setAttribute("aria-hidden","true");document.body.prepend(scrollBar);
 addEventListener("scroll",()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;scrollBar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+"%"},{passive:true});
-q.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();document.getElementById("products").scrollIntoView({behavior:"smooth"})}});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();document.getElementById("products").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});
 const curSel=document.getElementById("cur"),curNote=document.getElementById("curNote");
 function updCurNote(){curNote.textContent=curSel.value==="USD"?"":"Converted prices are approximate — the partner store charges in its own currency. Final price on the store page."}
 curSel.addEventListener("change",updCurNote);updCurNote();
@@ -1308,5 +1309,17 @@ body.pd-open,html:has(body.pd-open){overflow:hidden}
  fromHistory();
 })();
 </script>
-<script>(function(){var h=document.querySelector("header");function setH(){if(h)document.documentElement.style.setProperty("--header-h",h.offsetHeight+"px")}setH();addEventListener("resize",setH,{passive:true});addEventListener("load",setH)})();</script><style>.jumpbar a.active{background:linear-gradient(135deg,#c2410c,#be123c);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 8px 22px rgba(255,77,109,.35)}</style><script>(function(){if(!("IntersectionObserver" in window))return;var links={};document.querySelectorAll(".jumpbar a[href^='#']").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&links[e.target.id]){Object.values(links).forEach(function(a){a.classList.remove("active");a.removeAttribute("aria-current")});links[e.target.id].classList.add("active");links[e.target.id].setAttribute("aria-current","true")}})},{rootMargin:"-30% 0px -60% 0px"});Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})})();</script><style id="design-2026-12-30-0123">.faq summary{list-style:none;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid #ffb37a;border-bottom:3px solid #ffb37a;transform:rotate(45deg);transition:transform .2s ease;margin-right:4px}.faq details[open] summary::after{transform:rotate(225deg)}body.light .faq summary::after{border-color:#b45309}@media(prefers-reduced-motion:reduce){.faq summary::after{transition:none}}@media(forced-colors:active){.faq summary::after{border-color:CanvasText}}</style></body>
+<script>(function(){var h=document.querySelector("header");function setH(){if(h)document.documentElement.style.setProperty("--header-h",h.offsetHeight+"px")}setH();addEventListener("resize",setH,{passive:true});addEventListener("load",setH)})();</script><style>.jumpbar a.active{background:linear-gradient(135deg,#c2410c,#be123c);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 8px 22px rgba(255,77,109,.35)}</style><script>(function(){if(!("IntersectionObserver" in window))return;var links={};document.querySelectorAll(".jumpbar a[href^='#']").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&links[e.target.id]){Object.values(links).forEach(function(a){a.classList.remove("active");a.removeAttribute("aria-current")});links[e.target.id].classList.add("active");links[e.target.id].setAttribute("aria-current","true")}})},{rootMargin:"-30% 0px -60% 0px"});Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})})();</script><style id="design-2026-12-30-0123">.faq summary{list-style:none;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid #ffb37a;border-bottom:3px solid #ffb37a;transform:rotate(45deg);transition:transform .2s ease;margin-right:4px}.faq details[open] summary::after{transform:rotate(225deg)}body.light .faq summary::after{border-color:#b45309}@media(prefers-reduced-motion:reduce){.faq summary::after{transition:none}}@media(forced-colors:active){.faq summary::after{border-color:CanvasText}}/* Shop by Category tiles 2026-12-30 */
+.cat-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;padding-top:24px}
+.cat-tile{appearance:none;border:1px solid rgba(255,255,255,.16);border-top:4px solid var(--orange);border-radius:18px;padding:22px 14px 18px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));color:inherit;font:inherit;cursor:pointer;text-align:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .2s,border-color .2s;min-height:132px}
+.cat-tile:nth-child(2){border-top-color:#2dd4bf}.cat-tile:nth-child(3){border-top-color:#facc15}.cat-tile:nth-child(4){border-top-color:#a78bfa}.cat-tile:nth-child(5){border-top-color:#38bdf8}.cat-tile:nth-child(6){border-top-color:#fb7185}.cat-tile:nth-child(7){border-top-color:#34d399}
+.cat-tile .ci{display:block;font-size:34px;line-height:1.2}
+.cat-tile b{display:block;font-size:17px;margin-top:8px}
+.cat-tile small{display:block;color:var(--muted);margin-top:4px;font-size:13px}
+.cat-tile:hover{transform:translateY(-4px)}
+.cat-tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+body.light .cat-tile{background:#fff;border-color:#d7e1ee;box-shadow:0 8px 24px rgba(20,40,80,.08)}
+@media(max-width:640px){.cat-tiles{grid-template-columns:repeat(2,1fr);gap:10px}.cat-tile{min-height:118px;padding:18px 10px 14px}}
+@media(prefers-reduced-motion:reduce){.cat-tile{transition:none}.cat-tile:hover{transform:none}}
+</style></body>
 </html>
