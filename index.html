@@ -725,6 +725,33 @@ body.light .step p a{color:#0f766e!important}
 @media(forced-colors:active){.step,.faq details,body.light .step,body.light .faq details{border:1px solid CanvasText;background:Canvas;backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media print{.step,.faq details,body.light .step,body.light .faq details{background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid #767676}.step p,.faq p{color:#333}.step p a{color:#0f766e!important}.step .n{color:#0f766e;background:#ffffff;border:2px solid #0f766e}}
 </style>
+
+<style>
+/* zeniqo-design-2026-12-29-1723: colorful compare cards, follow/share finish */
+#compare .step{text-align:left;border-top:4px solid #14b8a6;transition:transform .25s,border-color .25s,box-shadow .25s}
+#compare .step::before{display:none}
+#compare .step:nth-child(2){border-top-color:#ff6b4a}
+#compare .step:nth-child(3){border-top-color:#8b5cf6}
+#compare .step h3{font-size:19px;line-height:1.32}
+#compare .step p{line-height:1.65}
+#newsletter .share a{min-height:48px;padding:12px 20px;display:inline-flex;align-items:center}
+#follow .btn.ghost{border-top:3px solid #14b8a6}
+#follow .btn.ghost:nth-child(2){border-top-color:#ff6b4a}
+#follow .btn.ghost:nth-child(3){border-top-color:#8b5cf6}
+#follow .btn.ghost:nth-child(4){border-top-color:#d97706}
+#follow .btn.ghost:nth-child(5){border-top-color:#e11d63}
+#newsletter .share a:focus-visible,#follow .btn.ghost:focus-visible{outline:3px solid #ffb37a;outline-offset:3px}
+body.light #newsletter .share a:focus-visible,body.light #follow .btn.ghost:focus-visible{outline-color:#b45309}
+@media(hover:hover){#compare .step:hover{transform:translateY(-3px)}}
+@media(max-width:640px){
+ #compare .step{padding:22px 18px}
+ #follow .btn.ghost{flex:1 1 42%}
+ #newsletter .share a{flex:1 1 42%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){#compare .step{transition:none}#compare .step:hover{transform:none}}
+@media(forced-colors:active){#compare .step,#follow .btn.ghost{border:1px solid CanvasText}#newsletter .share a:focus-visible,#follow .btn.ghost:focus-visible,body.light #newsletter .share a:focus-visible,body.light #follow .btn.ghost:focus-visible{outline:3px solid Highlight}}
+@media print{#compare .step{border:1px solid #767676}#compare .step p{color:#333}}
+</style>
 </head>
 <body>
 <a class="skip" href="#products">Skip to gadget picks</a>
