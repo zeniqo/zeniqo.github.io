@@ -708,6 +708,23 @@ body.light .hero-strip span{color:#101828}
 @media(prefers-reduced-motion:reduce){.card,.hero-strip a,.shot{transition:none}}
 </style>
 
+<style>
+/* zeniqo-design-2026-12-29-1623: aligned card actions, glass steps/FAQ */
+.card .btn{margin-top:auto}
+.step{background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.03));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.faq details{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.light .step,body.light .faq details{background:linear-gradient(165deg,#ffffff,#f4f7fc)}
+@media(max-width:640px){
+ .steps{gap:12px}
+ .step{padding:22px 16px}
+}
+body.light .step p a{color:#0f766e!important}
+.step .n{background:#0f766e}
+@media(prefers-reduced-motion:reduce){.step,.faq details{transition:none}}
+@media(prefers-reduced-transparency:reduce){.step,.faq details{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0b1226}body.light .step,body.light .faq details{background:#ffffff}}
+@media(forced-colors:active){.step,.faq details,body.light .step,body.light .faq details{border:1px solid CanvasText;background:Canvas;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media print{.step,.faq details,body.light .step,body.light .faq details{background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid #767676}.step p,.faq p{color:#333}.step p a{color:#0f766e!important}.step .n{color:#0f766e;background:#ffffff;border:2px solid #0f766e}}
+</style>
 </head>
 <body>
 <a class="skip" href="#products">Skip to gadget picks</a>
