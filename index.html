@@ -1346,5 +1346,13 @@ body.light #resultCount{color:#1e293b;background:linear-gradient(90deg,#fff1ec,#
 </style><style id="design-2026-12-30-0523">/* Lefon card full-product view 2026-12-30 */
 .card img[alt^="Lefon F35"]{object-fit:contain!important;background:linear-gradient(160deg,#ffffff,#e8f0ff 55%,#e6faf5);padding:10px;box-sizing:border-box}
 @media(max-width:640px){.card img[alt^="Lefon F35"]{padding:8px}}
+</style><style id="design-2026-12-30-0723">/* Header: fully opaque deep-navy glass so scrolled card text never shows through; nav links get 44px tap pills */
+header{background:linear-gradient(135deg,#070d24,#0a1430 55%,#0d1a3d)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid rgba(139,92,246,.45);box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+body.light header{background:linear-gradient(135deg,#ffffff,#eef4ff 55%,#fdf2ec)!important;border-bottom-color:rgba(99,102,241,.35);box-shadow:0 12px 30px rgba(30,41,82,.16)}
+header .nav nav a{min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid transparent}
+@media(hover:hover){header .nav nav a:hover{border-color:rgba(45,212,191,.55);background:linear-gradient(135deg,rgba(45,212,191,.16),rgba(139,92,246,.16) 55%,rgba(255,122,89,.16))}}
+@media(hover:hover){body.light header .nav nav a:hover{background:linear-gradient(135deg,#e6faf5,#f1ecff 55%,#fff1ec);color:#1c2430}}
+@media(max-width:640px){header .nav nav a{padding:10px 8px}header{box-shadow:0 10px 24px rgba(0,0,0,.4)}}
+@media print{header{box-shadow:none}}
 </style></body>
 </html>
