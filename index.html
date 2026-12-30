@@ -763,6 +763,12 @@ h1,h2,h3{text-wrap:balance}
 .jumpbar a:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){.jumpbar a{transition:transform .2s}.jumpbar a:active{transform:scale(.97)}}
 </style>
+<style id="design-2026-12-30-0623">/* Sticky category bar: fully opaque so card text never shows through while scrolling */
+.cats{background:linear-gradient(135deg,#0a1128,#0d1734 55%,#101a3d)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid rgba(139,92,246,.45);box-shadow:0 18px 38px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);isolation:isolate}
+body.light .cats{background:linear-gradient(135deg,#ffffff,#eef4ff 55%,#fdf2ec)!important;border-color:rgba(99,102,241,.35);box-shadow:0 16px 34px rgba(30,41,82,.18)}
+@media(max-width:640px){.cats{box-shadow:0 10px 24px rgba(0,0,0,.35)}}
+@media print{.cats{box-shadow:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#products">Skip to gadget picks</a>
